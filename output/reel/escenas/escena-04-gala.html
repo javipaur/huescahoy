@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head><base href="../../">
+<meta charset="utf-8">
+<title>Menús de gala — hasta 85 €</title>
+<style>
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DM-Sans-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("assets/fonts/DM-Serif-Display-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --color-ink: #12281b;
+  --color-green: #16a34a;
+  --color-green-deep: #128341;
+  --color-gold: #a7e8c4;
+  --color-pale: #ecf3ef;
+  --color-white: #ffffff;
+  --color-muted: #5d7266;
+  --color-grid: rgba(18, 40, 27, 0.06);
+  --fuente-cuerpo: "DM Sans", Arial, sans-serif;
+  --fuente-titulo: "DM Serif Display", Georgia, serif;
+  --min-texto: 28px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: 32px;
+  line-height: 1.32;
+  color: var(--color-ink);
+  background: var(--color-pale);
+  -webkit-font-smoothing: antialiased;
+}
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding: 72px;
+  overflow: hidden;
+  background-color: var(--color-pale);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 72px 72px, 72px 72px, 180px 180px;
+  display: flex;
+  flex-direction: column;
+}
+.slide--dark {
+  color: var(--color-white);
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgba(167, 232, 196, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 232, 196, 0.08) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+}
+.slide--green {
+  color: var(--color-white);
+  background-color: var(--color-green-deep);
+}
+h1, h2, h3, .display {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  margin: 0;
+}
+h1, .display { font-size: 104px; line-height: 1.03; }
+h2 { font-size: 68px; line-height: 1.08; }
+h3 { font-size: 44px; line-height: 1.14; }
+p, li, .cuerpo { font-size: 32px; margin: 0; }
+.small, .direccion, .credito { font-size: 28px; }
+.direccion { color: var(--color-muted); }
+.slide--dark .direccion,
+.slide--green .direccion { color: var(--color-gold); }
+.eyebrow {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-green-deep);
+}
+.slide--dark .eyebrow,
+.slide--green .eyebrow { color: var(--color-gold); }
+.precio {
+  font-size: 34px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-green-deep);
+}
+.slide--dark .precio,
+.slide--green .precio { color: var(--color-gold); }
+.estrella { display: inline-block; vertical-align: middle; flex: none; }
+.fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.linea-puntos {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.35;
+}
+
+
+.slide--reel { padding: 150px 88px 190px; justify-content: center; }
+.slide--reel .contenido { justify-content: center; }
+.eyebrow { font-size: 30px; letter-spacing: 0.16em; }
+.reel-titulo { font-size: 112px; line-height: 1.02; margin-top: 22px; }
+.reel-titulo--corto { font-size: 92px; }
+.reel-sub { font-size: 40px; font-weight: 700; line-height: 1.2; margin-top: 26px; }
+.reel-precio { font-size: 70px; font-weight: 700; line-height: 1.1; margin-top: 34px; color: var(--color-gold); white-space: nowrap; }
+.slide--reel:not(.slide--dark):not(.slide--green) .reel-precio { color: var(--color-green-deep); }
+.reel-fecha { font-size: 36px; font-weight: 700; margin-top: 26px; color: var(--color-gold); }
+.slide--reel:not(.slide--dark):not(.slide--green) .reel-fecha { color: var(--color-green-deep); }
+.reel-lista { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+.reel-fila { padding: 18px 22px; border-left: 7px solid var(--color-green); border-radius: 14px; background: rgba(255,255,255,0.68); }
+.slide--dark .reel-fila, .slide--green .reel-fila { border-left-color: var(--color-gold); background: rgba(167,232,196,0.10); }
+.reel-fila-local { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.reel-fila-propuesta { font-size: 30px; line-height: 1.15; margin-top: 3px; }
+.reel-fila-precio { font-size: 32px; font-weight: 700; color: var(--color-green-deep); margin-top: 6px; white-space: nowrap; }
+.slide--dark .reel-fila-precio, .slide--green .reel-fila-precio { color: var(--color-gold); }
+.reel-pie { position: absolute; left: 88px; right: 88px; bottom: 110px; font-size: 28px; color: var(--color-muted); }
+.slide--dark .reel-pie, .slide--green .reel-pie { color: var(--color-gold); }
+.reel-estrella { line-height: 0; margin-top: 30px; }
+.pin { font-family: "Segoe UI Emoji", "Apple Color Emoji", "DM Sans", sans-serif; }
+</style>
+</head>
+<body>
+<div class="slide slide--reel slide--dark">
+<div class="contenido"><div class="eyebrow">Menús de gala · 5 locales</div>
+<h2 class="reel-titulo reel-titulo--corto">Hasta 85 €</h2>
+<div class="reel-estrella"><svg class="estrella" xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 24 24" role="img" aria-label="estrella"><path fill="#a7e8c4" d="M12 1.6l2.94 6.6 7.16.62-5.42 4.76 1.62 7.02L12 16.9l-6.3 3.7 1.62-7.02L2 8.82l7.16-.62z"/></svg></div>
+<div class="reel-lista"><div class="reel-fila"><div class="reel-fila-local">Restaurante Martín Viejo</div><div class="reel-fila-propuesta">Menú Gala Estrellas (con bebida)</div><div class="reel-fila-precio">50 €</div></div><div class="reel-fila"><div class="reel-fila-local">Taberna Fosko</div><div class="reel-fila-propuesta">Fosko y las estrellas (sin bebida)</div><div class="reel-fila-precio">60 €</div></div><div class="reel-fila"><div class="reel-fila-local">Lillas Pastia</div><div class="reel-fila-propuesta">Menú Carmen, 8 pases (sin bebida)</div><div class="reel-fila-precio">85 €</div></div></div>
+<div class="reel-pie">Coincide con la gala de la Guía Michelin</div></div>
+</div>
+</body>
+</html>
