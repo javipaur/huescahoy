@@ -20,3 +20,10 @@ Estado: **PASS** · 120 comprobaciones · 0 fallos.
 - **Itinerario:** la diapositiva 11 está etiquetada como sugerencia **no oficial**; horarios y disponibilidad deben verificarse con cada local y con la web oficial.
 - **Observaciones menores del carrusel (no bloqueantes):** el índice de local empieza en 00 y el eyebrow de slide 11 sale en mayúsculas por CSS. Son decisiones de maquetación, sin pérdida de información.
 - Se recomienda una **revisión visual humana** porque el modelo no puede ver imágenes: antes de publicar conviene revisar personalmente los PNG, el PDF y el MP4 (legibilidad, contraste y ritmo), además de contrastar horarios y cambios con la web oficial.
+
+## Verificación en Instagram (publicación real)
+
+- Primer intento de subida: Instagram aplicó el recorte **1:1 por defecto** en el paso «Recortar» y sirvió las imágenes a 1080×1080 (`padding-bottom: 100%`), recortando 135 px arriba y 135 px abajo. Esa publicación se **eliminó**.
+- Se volvió a subir el carrusel eligiendo **«Original»** en el selector de recorte. Verificado en el post publicado: las 11 diapositivas se sirven a **1080×1350** y el contenedor usa `padding-bottom: 125%` (4:5). Enlace: `https://www.instagram.com/p/DgM9fmBgC0f/`.
+- Reel publicado con la misma proporción original: Instagram lo sirve a **720×1280** (9:16) con **18,0 s** de duración. Enlace: `https://www.instagram.com/reel/DgM9uu8tchz/`.
+- Trámite a recordar para futuras republicaciones: en el diálogo «Recortar» de Instagram hay que pulsar **«Original»** (o «4:5» en carrusel) antes de «Siguiente»; aceptar el valor por defecto recorta el pack.
