@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "locales": 29,
+    "propuestas": 38,
+    "dias": 6,
+    "credito": "Fuente: jornadas.hosteleriahuesca.com · Organiza: Asociación Provincial de Hostelería y Turismo de Huesca · Patrocina: DOP Somontano",
+    "web": "https://jornadas.hosteleriahuesca.com"
+  },
+  "general": {
+    "texto": "Huesca capital, jue 26 nov – mar 1 dic 2026. Coincide con la gala de la Guía Michelin. 29 locales, 38 propuestas. Estrella LED en la puerta de cada local participante. Reservas las gestiona cada local; alergias: preguntar allí antes de pedir.",
+    "ciudad": "Huesca capital",
+    "fechas": "jue 26 nov – mar 1 dic 2026",
+    "coincidencia": "Coincide con la gala de la Guía Michelin",
+    "estrella": "Estrella LED en la puerta de cada local participante.",
+    "reservasAlergias": "Reservas las gestiona cada local; alergias: preguntar allí antes de pedir.",
+    "webOficial": "https://jornadas.hosteleriahuesca.com"
+  },
+  "categorias": [
+    {
+      "id": "tapas",
+      "titulo": "TAPAS",
+      "items": [
+        {
+          "local": "La Vermouterie",
+          "direccion": "Duquesa Villahermosa, 8",
+          "precio": "2,70 €",
+          "propuestas": [{ "nombre": "Cucurucho de foie", "precio": "2,70 €" }]
+        },
+        {
+          "local": "Café Bar Roma",
+          "direccion": "C/ Caspe, 3",
+          "precio": "2,80 €",
+          "propuestas": [{ "nombre": "Gamba con bechamel", "precio": "2,80 €" }]
+        },
+        {
+          "local": "BRRRUTAL · Qué barbaridad",
+          "direccion": "C/ San José de Calasanz, 3",
+          "precio": "3,50 € cada una",
+          "propuestas": [
+            { "nombre": "Niguiri pasiego", "precio": "3,50 € cada una" },
+            { "nombre": "Foie trufado", "precio": "3,50 € cada una" },
+            { "nombre": "Guardia Civil", "precio": "3,50 € cada una" }
+          ]
+        },
+        {
+          "local": "Tabula Rasa Gastrobar",
+          "direccion": "Pza. Unidad Nacional, 11",
+          "precio": "5 € cada una",
+          "propuestas": [
+            { "nombre": "Un Ruso por Mallorca", "precio": "5 € cada una" },
+            { "nombre": "Canelón crujiente de bacalao", "precio": "5 € cada una" }
+          ]
+        },
+        {
+          "local": "Duquesa",
+          "direccion": "C/ Villahermosa, 6",
+          "precio": "6 €",
+          "propuestas": [{ "nombre": "Duquesa se viste de gala (con cóctel)", "precio": "6 €" }]
+        },
+        {
+          "local": "Restaurante Antillón",
+          "direccion": "C/ Canal de Berdún, 3",
+          "precio": "7 €",
+          "propuestas": [{ "nombre": "Ravioli de gambas", "precio": "7 €" }]
+        },
+        {
+          "local": "Bar Restaurante La Catedral",
+          "direccion": "Pza. de la Catedral",
+          "precio": "4 €",
+          "propuestas": [{ "nombre": "Flor de Graus", "precio": "4 €" }]
+        },
+        {
+          "local": "Café Oscense",
+          "direccion": "Coso Bajo, 3",
+          "precio": "4,50 €",
+          "propuestas": [{ "nombre": "Tapa Oscense", "precio": "4,50 €" }]
+        },
+        {
+          "local": "El Punto & Vidocq",
+          "direccion": "C/ Teruel, 37",
+          "precio": "5 € cada una",
+          "propuestas": [
+            { "nombre": "Ternasco nipón by Punto (sin bebida)", "precio": "5 € cada una" },
+            { "nombre": "Ratatouille by Vidocq (sin bebida)", "precio": "5 € cada una" }
+          ]
+        },
+        {
+          "local": "Revolution Track",
+          "direccion": "Pza. Luis López Allué, 6",
+          "precio": "7,50 €",
+          "propuestas": [{ "nombre": "Pan Bao que pasó por Huesca (con cava)", "precio": "7,50 €" }]
+        },
+        {
+          "local": "Hotel Pedro I de Aragón",
+          "direccion": "C/ del Parque, 34",
+          "precio": "9 €",
+          "propuestas": [{ "nombre": "Carpaccio de gamba roja alistada", "precio": "9 €" }]
+        }
+      ]
+    },
+    {
+      "id": "especialidades",
+      "titulo": "ESPECIALIDADES",
+      "items": [
+        {
+          "local": "BARRRBARO · Sacia tu hambre",
+          "direccion": "C/ Pedro I de Aragón, 2",
+          "precio": "9 €",
+          "propuestas": [{ "nombre": "Chiretas con soja y miel", "precio": "9 €" }]
+        },
+        {
+          "local": "Rugaca & Usuella",
+          "direccion": "Porches de Galicia, 1",
+          "propuestas": [
+            { "nombre": "Cazuela de oreja kimchee (con vino)", "precio": "11 €" },
+            { "nombre": "Cazuela de ciervo (con vino)", "precio": "16 €" }
+          ]
+        },
+        {
+          "local": "Café del Arte",
+          "direccion": "C/ del Parque, 3",
+          "precio": "15 €",
+          "propuestas": [{ "nombre": "Coca de longaniza de Graus", "precio": "15 €" }]
+        },
+        {
+          "local": "Bar La Fábrica",
+          "direccion": "Av. Menéndez Pidal, 4",
+          "precio": "16 €",
+          "propuestas": [{ "nombre": "Hamburguesa de chuletón Pirineo", "precio": "16 €" }]
+        },
+        {
+          "local": "Corralaza",
+          "direccion": "Pza. Alfonso el Batallador, 1",
+          "precio": "por confirmar",
+          "propuestas": [{ "nombre": "Blue Stilton · Quinta das Carvalhas", "precio": "por confirmar" }]
+        },
+        {
+          "local": "La Goyosa",
+          "direccion": "C/ San Lorenzo, 4",
+          "propuestas": [
+            { "nombre": "Cremoso de romero y miel", "precio": "7,50 €" },
+            { "nombre": "Caracoles a la antigua", "precio": "19 €" },
+            { "nombre": "Royal de cuello de cordero con chilindrón", "precio": "24 €" }
+          ]
+        },
+        {
+          "local": "La Granja Anita",
+          "direccion": "Pza. de Navarra, 5",
+          "precio": "5,40 €",
+          "propuestas": [{ "nombre": "Chocolate con churros", "precio": "5,40 €" }]
+        },
+        {
+          "local": "La Vicaría",
+          "direccion": "C/ San Orencio, 9",
+          "precio": "19 €",
+          "propuestas": [{ "nombre": "Huevos rotos trufados con ibérico y foie", "precio": "19 €" }]
+        },
+        {
+          "local": "Tomate Jamón",
+          "direccion": "C/ Padre Huesca, 20",
+          "precio": "menú 27 €",
+          "propuestas": [{ "nombre": "Nuestros platos (a elegir)", "precio": "menú 27 €" }]
+        }
+      ]
+    },
+    {
+      "id": "menus",
+      "titulo": "MENÚS (hasta 35 €)",
+      "items": [
+        {
+          "local": "Restaurante Mérida",
+          "direccion": "Pza. de Lérida, 2",
+          "propuestas": [
+            { "nombre": "Menú Autumnus", "precio": "19 € (lun–vie), 25 € (sáb–dom)" }
+          ]
+        },
+        {
+          "local": "La Abadía de los Templarios",
+          "direccion": "C/ Espinosa de los Monteros, 1",
+          "precio": "24,90 €",
+          "propuestas": [{ "nombre": "Menú aragonés (con bebida)", "precio": "24,90 €" }]
+        },
+        {
+          "local": "Bar Restaurante La Catedral",
+          "direccion": "Pza. de la Catedral",
+          "precio": "25 €",
+          "propuestas": [{ "nombre": "Menú de La Catedral (por persona)", "precio": "25 €" }]
+        },
+        {
+          "local": "Tomate Jamón",
+          "direccion": "C/ Padre Huesca, 20",
+          "precio": "27 €",
+          "propuestas": [{ "nombre": "Menú con sus platos", "precio": "27 €" }]
+        },
+        {
+          "local": "El Origen",
+          "direccion": "Pza. de la Justicia, 4",
+          "precio": "34 €",
+          "propuestas": [{ "nombre": "Producto aragonés (con bebida, sin café)", "precio": "34 €" }]
+        }
+      ]
+    },
+    {
+      "id": "gala",
+      "titulo": "MENÚS DE GALA",
+      "items": [
+        {
+          "local": "Restaurante Martín Viejo",
+          "direccion": "Av. de los Pirineos, 15",
+          "precio": "50 €",
+          "propuestas": [{ "nombre": "Menú Gala Estrellas (con bebida)", "precio": "50 €" }]
+        },
+        {
+          "local": "Taberna Fosko",
+          "direccion": "Coso Alto, 19",
+          "precio": "60 €",
+          "propuestas": [{ "nombre": "Fosko y las estrellas (sin bebida)", "precio": "60 €" }]
+        },
+        {
+          "local": "Fendo",
+          "direccion": "C/ Heredia, 14",
+          "precio": "65 €",
+          "propuestas": [{ "nombre": "Descubrir Huesca, degustación", "precio": "65 €" }]
+        },
+        {
+          "local": "Gastro Perú Fusión",
+          "direccion": "C/ Artiga, 9",
+          "precio": "67 €",
+          "propuestas": [{ "nombre": "Menú Olluko, para dos (sin bebida)", "precio": "67 €" }]
+        },
+        {
+          "local": "Lillas Pastia",
+          "direccion": "C/ del Parque, 3",
+          "precio": "85 €",
+          "propuestas": [{ "nombre": "Menú Carmen, 8 pases (sin bebida)", "precio": "85 €" }]
+        }
+      ]
+    }
+  ],
+  "noche": {
+    "locales": [
+      {
+        "local": "Calabria Club",
+        "direccion": "C/ Espinosa de los Monteros, 3",
+        "propuestas": [
+          { "nombre": "Macaronesian Gin", "precio": "8 €" },
+          { "nombre": "Moscow Mule", "precio": "9 €" }
+        ]
+      },
+      {
+        "local": "Revolution Track",
+        "direccion": "Pza. Luis López Allué, 6",
+        "precio": "10 €",
+        "propuestas": [{ "nombre": "Mojito Estrella", "precio": "10 €" }]
+      }
+    ],
+    "aperturas": [
+      {
+        "local": "Calabria Club",
+        "fechas": "del jue 26 al mar 1 (excepto dom 29)"
+      },
+      {
+        "local": "Casa Juan",
+        "direccion": "Travesía Mozárabes, 6",
+        "fechas": "sáb 28 y lun 30"
+      }
+    ]
+  },
+  "itinerario": {
+    "etiqueta": "Itinerario sugerido (no oficial)",
+    "esSugerencia": true,
+    "nota": "Sugerencia editorial: contrasta horarios y disponibilidad con cada local.",
+    "pasos": [
+      {
+        "local": "La Vermouterie",
+        "direccion": "Duquesa Villahermosa, 8",
+        "propuesta": "Cucurucho de foie"
+      },
+      {
+        "local": "Café Bar Roma",
+        "direccion": "C/ Caspe, 3",
+        "propuesta": "Gamba con bechamel"
+      },
+      {
+        "local": "Restaurante Mérida",
+        "direccion": "Pza. de Lérida, 2",
+        "propuesta": "Menú Autumnus"
+      },
+      {
+        "local": "Café del Arte",
+        "direccion": "C/ del Parque, 3",
+        "propuesta": "Coca de longaniza de Graus"
+      },
+      {
+        "local": "Lillas Pastia",
+        "direccion": "C/ del Parque, 3",
+        "propuesta": "Menú Carmen, 8 pases (sin bebida)"
+      },
+      {
+        "local": "Revolution Track",
+        "direccion": "Pza. Luis López Allué, 6",
+        "propuesta": "Mojito Estrella"
+      }
+    ]
+  },
+  "reel": {
+    "pasos": [
+      { "momento": "0–2 s", "texto": "«29 sitios. 38 platos. Tapas desde 2,70 €.»" },
+      {
+        "momento": "2–14 s",
+        "texto": "tapas, menús desde 19 €, gala hasta 85 € y fechas."
+      },
+      {
+        "momento": "14–18 s",
+        "texto": "«GUARDA ESTA GUÍA 📌 y etiqueta con quién vas»"
+      }
+    ]
+  }
+}
