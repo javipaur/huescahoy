@@ -984,8 +984,8 @@
   },
   "checks": {
     "latest": {
-      "revision": "fd2b882e-6b03-4e82-bcb9-fec7c78ccf3e",
-      "id": "76923e2e-b1d4-402e-9f45-7b31469f3601"
+      "revision": "a0731d4f-5c64-4a6a-87fe-a71b8ca5910d",
+      "id": "27491f2d-e370-4c83-8f92-df03890d6130"
     },
     "revisions": {
       "de4575fd-5be7-48c9-9b93-9134ecf7c3d9": [
@@ -1371,7 +1371,6 @@
         {
           "id": "76923e2e-b1d4-402e-9f45-7b31469f3601",
           "scope": "project",
-          "report": "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\.hyperframes\\artifacts\\checks\\76923e2e-b1d4-402e-9f45-7b31469f3601.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -1401,7 +1400,9 @@
           "revision": "fd2b882e-6b03-4e82-bcb9-fec7c78ccf3e",
           "inputFingerprint": "d8f7a019df41c99ee52a683c461aa55171d16f1eed63cd3190abc4c64218afd0",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "cfcdcffd-c8a8-492b-8420-7d26e402407e"
         }
       ]
     },
@@ -3560,15 +3561,15 @@
   },
   "renders": {
     "latest": {
-      "id": "1e5037f6-a667-4f4a-bc7e-c97987973579",
-      "completedAt": 1795697820591,
-      "output": "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\renders\\comic-reel-vista-previa.mp4",
+      "id": "cfcdcffd-c8a8-492b-8420-7d26e402407e",
+      "completedAt": 1795702586504,
+      "output": "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\.hyperframes\\share-renders\\1676a188-71ff-4a6b-a60c-663c54ed9cae.mp4",
       "status": "completed",
-      "revision": "a0731d4f-5c64-4a6a-87fe-a71b8ca5910d"
+      "revision": "f4c7af14-7dbf-4b1b-8288-02df2d166114"
     },
     "retainedRevisions": [
-      "a0731d4f-5c64-4a6a-87fe-a71b8ca5910d",
-      "5fc98454-5fcd-4f37-bf38-277393b1498e"
+      "f4c7af14-7dbf-4b1b-8288-02df2d166114",
+      "a0731d4f-5c64-4a6a-87fe-a71b8ca5910d"
     ]
   },
   "pendingArtifactCleanup": []
