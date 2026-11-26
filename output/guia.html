@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head><base href="./">
+<meta charset="utf-8">
+<title>Guía imprimible — Jornadas Gastronómicas de Huesca</title>
+<style>
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DM-Sans-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("assets/fonts/DM-Serif-Display-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --color-ink: #12281b;
+  --color-green: #16a34a;
+  --color-green-deep: #128341;
+  --color-gold: #a7e8c4;
+  --color-pale: #ecf3ef;
+  --color-white: #ffffff;
+  --color-muted: #5d7266;
+  --color-grid: rgba(18, 40, 27, 0.06);
+  --fuente-cuerpo: "DM Sans", Arial, sans-serif;
+  --fuente-titulo: "DM Serif Display", Georgia, serif;
+  --min-texto: 28px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: 32px;
+  line-height: 1.32;
+  color: var(--color-ink);
+  background: var(--color-pale);
+  -webkit-font-smoothing: antialiased;
+}
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding: 72px;
+  overflow: hidden;
+  background-color: var(--color-pale);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 72px 72px, 72px 72px, 180px 180px;
+  display: flex;
+  flex-direction: column;
+}
+.slide--dark {
+  color: var(--color-white);
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgba(167, 232, 196, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 232, 196, 0.08) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+}
+.slide--green {
+  color: var(--color-white);
+  background-color: var(--color-green-deep);
+}
+h1, h2, h3, .display {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  margin: 0;
+}
+h1, .display { font-size: 104px; line-height: 1.03; }
+h2 { font-size: 68px; line-height: 1.08; }
+h3 { font-size: 44px; line-height: 1.14; }
+p, li, .cuerpo { font-size: 32px; margin: 0; }
+.small, .direccion, .credito { font-size: 28px; }
+.direccion { color: var(--color-muted); }
+.slide--dark .direccion,
+.slide--green .direccion { color: var(--color-gold); }
+.eyebrow {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-green-deep);
+}
+.slide--dark .eyebrow,
+.slide--green .eyebrow { color: var(--color-gold); }
+.precio {
+  font-size: 34px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-green-deep);
+}
+.slide--dark .precio,
+.slide--green .precio { color: var(--color-gold); }
+.estrella { display: inline-block; vertical-align: middle; flex: none; }
+.fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.linea-puntos {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.35;
+}
+
+@page { size: A4; }
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-size: 11px;
+  line-height: 1.35;
+}
+p, li, .cuerpo { font-size: 11px; margin: 0; }
+.small, .direccion, .credito { font-size: 9px; }
+.precio, .precio-local { font-size: 10px; }
+h1, .display { font-size: 26px; line-height: 1.08; }
+h2 { font-size: 16px; line-height: 1.12; }
+h3 { font-size: 12px; line-height: 1.15; }
+.eyebrow { font-size: 9px; }
+.guia { width: 100%; margin: 0 auto; }
+.portada-guia {
+  border-bottom: 3px solid var(--color-green-deep);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+.portada-guia .marca {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-green-deep);
+}
+.portada-guia h1 { margin: 4px 0 6px; }
+.portada-guia .fechas { font-weight: 700; font-size: 12px; }
+.portada-guia .cifras { font-weight: 700; }
+.portada-guia .credito { margin-top: 6px; overflow-wrap: anywhere; }
+.datos-generales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: var(--color-pale);
+  margin-bottom: 12px;
+}
+.seccion { margin: 0 0 13px; break-inside: auto; }
+.seccion h2 {
+  color: var(--color-green-deep);
+  border-left: 5px solid var(--color-green);
+  padding-left: 8px;
+  margin: 0 0 7px;
+  break-after: avoid;
+}
+.local {
+  break-inside: avoid;
+  margin: 0 0 6px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--color-pale);
+}
+.local-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+.local-cabecera h3 { margin: 0; }
+.precio-local {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--color-green-deep);
+}
+table.propuestas { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.propuestas td { padding: 1px 0; vertical-align: top; overflow-wrap: anywhere; }
+table.propuestas td.precio {
+  width: 32%;
+  text-align: right;
+  font-weight: 700;
+  color: var(--color-green-deep);
+}
+.seccion-noche .apertura { font-weight: 700; }
+.pasos-guias { margin: 0; padding-left: 18px; }
+.pasos-guias li { margin-bottom: 2px; }
+.pie-guia {
+  border-top: 2px solid var(--color-green);
+  margin-top: 12px;
+  padding-top: 7px;
+  break-inside: avoid;
+}
+.pie-guia .credito { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main class="guia">
+<header class="portada-guia">
+<div class="marca">@huesca.hoy · guía para guardar</div>
+<h1>Jornadas Gastronómicas de Huesca</h1>
+<p class="fechas">jue 26 nov – mar 1 dic 2026</p>
+<p class="cifras">29 locales · 38 propuestas · 6 días</p>
+<p class="credito">Fuente: jornadas.hosteleriahuesca.com · Organiza: Asociación Provincial de Hostelería y Turismo de Huesca · Patrocina: DOP Somontano</p>
+</header>
+<div class="datos-generales">
+<span>Huesca capital</span>
+<span>Coincide con la gala de la Guía Michelin</span>
+<span>Estrella LED en la puerta de cada local participante.</span>
+<span>Reservas las gestiona cada local; alergias: preguntar allí antes de pedir.</span>
+<span>https://jornadas.hosteleriahuesca.com</span>
+</div>
+<section class="seccion">
+<h2>TAPAS</h2>
+<article class="local">
+<div class="local-cabecera">
+<h3>La Vermouterie</h3>
+<span class="direccion">Duquesa Villahermosa, 8</span>
+<span class="precio-local">2,70 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Cucurucho de foie</td><td class="precio">2,70 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Café Bar Roma</h3>
+<span class="direccion">C/ Caspe, 3</span>
+<span class="precio-local">2,80 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Gamba con bechamel</td><td class="precio">2,80 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>BRRRUTAL · Qué barbaridad</h3>
+<span class="direccion">C/ San José de Calasanz, 3</span>
+<span class="precio-local">3,50 € cada una</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Niguiri pasiego</td><td class="precio">3,50 € cada una</td></tr>
+<tr><td class="nombre">Foie trufado</td><td class="precio">3,50 € cada una</td></tr>
+<tr><td class="nombre">Guardia Civil</td><td class="precio">3,50 € cada una</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Tabula Rasa Gastrobar</h3>
+<span class="direccion">Pza. Unidad Nacional, 11</span>
+<span class="precio-local">5 € cada una</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Un Ruso por Mallorca</td><td class="precio">5 € cada una</td></tr>
+<tr><td class="nombre">Canelón crujiente de bacalao</td><td class="precio">5 € cada una</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Duquesa</h3>
+<span class="direccion">C/ Villahermosa, 6</span>
+<span class="precio-local">6 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Duquesa se viste de gala (con cóctel)</td><td class="precio">6 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Restaurante Antillón</h3>
+<span class="direccion">C/ Canal de Berdún, 3</span>
+<span class="precio-local">7 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Ravioli de gambas</td><td class="precio">7 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Bar Restaurante La Catedral</h3>
+<span class="direccion">Pza. de la Catedral</span>
+<span class="precio-local">4 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Flor de Graus</td><td class="precio">4 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Café Oscense</h3>
+<span class="direccion">Coso Bajo, 3</span>
+<span class="precio-local">4,50 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Tapa Oscense</td><td class="precio">4,50 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>El Punto &amp; Vidocq</h3>
+<span class="direccion">C/ Teruel, 37</span>
+<span class="precio-local">5 € cada una</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Ternasco nipón by Punto (sin bebida)</td><td class="precio">5 € cada una</td></tr>
+<tr><td class="nombre">Ratatouille by Vidocq (sin bebida)</td><td class="precio">5 € cada una</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Revolution Track</h3>
+<span class="direccion">Pza. Luis López Allué, 6</span>
+<span class="precio-local">7,50 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Pan Bao que pasó por Huesca (con cava)</td><td class="precio">7,50 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Hotel Pedro I de Aragón</h3>
+<span class="direccion">C/ del Parque, 34</span>
+<span class="precio-local">9 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Carpaccio de gamba roja alistada</td><td class="precio">9 €</td></tr></tbody></table>
+</article>
+</section>
+<section class="seccion">
+<h2>ESPECIALIDADES</h2>
+<article class="local">
+<div class="local-cabecera">
+<h3>BARRRBARO · Sacia tu hambre</h3>
+<span class="direccion">C/ Pedro I de Aragón, 2</span>
+<span class="precio-local">9 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Chiretas con soja y miel</td><td class="precio">9 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Rugaca &amp; Usuella</h3>
+<span class="direccion">Porches de Galicia, 1</span>
+
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Cazuela de oreja kimchee (con vino)</td><td class="precio">11 €</td></tr>
+<tr><td class="nombre">Cazuela de ciervo (con vino)</td><td class="precio">16 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Café del Arte</h3>
+<span class="direccion">C/ del Parque, 3</span>
+<span class="precio-local">15 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Coca de longaniza de Graus</td><td class="precio">15 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Bar La Fábrica</h3>
+<span class="direccion">Av. Menéndez Pidal, 4</span>
+<span class="precio-local">16 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Hamburguesa de chuletón Pirineo</td><td class="precio">16 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Corralaza</h3>
+<span class="direccion">Pza. Alfonso el Batallador, 1</span>
+<span class="precio-local">por confirmar</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Blue Stilton · Quinta das Carvalhas</td><td class="precio">por confirmar</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>La Goyosa</h3>
+<span class="direccion">C/ San Lorenzo, 4</span>
+
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Cremoso de romero y miel</td><td class="precio">7,50 €</td></tr>
+<tr><td class="nombre">Caracoles a la antigua</td><td class="precio">19 €</td></tr>
+<tr><td class="nombre">Royal de cuello de cordero con chilindrón</td><td class="precio">24 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>La Granja Anita</h3>
+<span class="direccion">Pza. de Navarra, 5</span>
+<span class="precio-local">5,40 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Chocolate con churros</td><td class="precio">5,40 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>La Vicaría</h3>
+<span class="direccion">C/ San Orencio, 9</span>
+<span class="precio-local">19 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Huevos rotos trufados con ibérico y foie</td><td class="precio">19 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Tomate Jamón</h3>
+<span class="direccion">C/ Padre Huesca, 20</span>
+<span class="precio-local">menú 27 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Nuestros platos (a elegir)</td><td class="precio">menú 27 €</td></tr></tbody></table>
+</article>
+</section>
+<section class="seccion">
+<h2>MENÚS (hasta 35 €)</h2>
+<article class="local">
+<div class="local-cabecera">
+<h3>Restaurante Mérida</h3>
+<span class="direccion">Pza. de Lérida, 2</span>
+
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú Autumnus</td><td class="precio">19 € (lun–vie), 25 € (sáb–dom)</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>La Abadía de los Templarios</h3>
+<span class="direccion">C/ Espinosa de los Monteros, 1</span>
+<span class="precio-local">24,90 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú aragonés (con bebida)</td><td class="precio">24,90 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Bar Restaurante La Catedral</h3>
+<span class="direccion">Pza. de la Catedral</span>
+<span class="precio-local">25 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú de La Catedral (por persona)</td><td class="precio">25 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Tomate Jamón</h3>
+<span class="direccion">C/ Padre Huesca, 20</span>
+<span class="precio-local">27 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú con sus platos</td><td class="precio">27 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>El Origen</h3>
+<span class="direccion">Pza. de la Justicia, 4</span>
+<span class="precio-local">34 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Producto aragonés (con bebida, sin café)</td><td class="precio">34 €</td></tr></tbody></table>
+</article>
+</section>
+<section class="seccion">
+<h2>MENÚS DE GALA</h2>
+<article class="local">
+<div class="local-cabecera">
+<h3>Restaurante Martín Viejo</h3>
+<span class="direccion">Av. de los Pirineos, 15</span>
+<span class="precio-local">50 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú Gala Estrellas (con bebida)</td><td class="precio">50 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Taberna Fosko</h3>
+<span class="direccion">Coso Alto, 19</span>
+<span class="precio-local">60 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Fosko y las estrellas (sin bebida)</td><td class="precio">60 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Fendo</h3>
+<span class="direccion">C/ Heredia, 14</span>
+<span class="precio-local">65 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Descubrir Huesca, degustación</td><td class="precio">65 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Gastro Perú Fusión</h3>
+<span class="direccion">C/ Artiga, 9</span>
+<span class="precio-local">67 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú Olluko, para dos (sin bebida)</td><td class="precio">67 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Lillas Pastia</h3>
+<span class="direccion">C/ del Parque, 3</span>
+<span class="precio-local">85 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Menú Carmen, 8 pases (sin bebida)</td><td class="precio">85 €</td></tr></tbody></table>
+</article>
+</section>
+<section class="seccion seccion-noche">
+<h2>LA NOCHE</h2>
+<article class="local">
+<div class="local-cabecera">
+<h3>Calabria Club</h3>
+<span class="direccion">C/ Espinosa de los Monteros, 3</span>
+
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Macaronesian Gin</td><td class="precio">8 €</td></tr>
+<tr><td class="nombre">Moscow Mule</td><td class="precio">9 €</td></tr></tbody></table>
+</article>
+<article class="local">
+<div class="local-cabecera">
+<h3>Revolution Track</h3>
+<span class="direccion">Pza. Luis López Allué, 6</span>
+<span class="precio-local">10 €</span>
+</div>
+<table class="propuestas"><tbody><tr><td class="nombre">Mojito Estrella</td><td class="precio">10 €</td></tr></tbody></table>
+</article>
+<div class="apertura">Calabria Club · del jue 26 al mar 1 (excepto dom 29)</div>
+<div class="apertura">Casa Juan · sáb 28 y lun 30 · Travesía Mozárabes, 6</div>
+</section>
+<section class="seccion">
+<h2>ITINERARIO SUGERIDO (NO OFICIAL)</h2>
+<ol class="pasos-guias"><li><strong>La Vermouterie</strong> — Duquesa Villahermosa, 8 — Cucurucho de foie</li>
+<li><strong>Café Bar Roma</strong> — C/ Caspe, 3 — Gamba con bechamel</li>
+<li><strong>Restaurante Mérida</strong> — Pza. de Lérida, 2 — Menú Autumnus</li>
+<li><strong>Café del Arte</strong> — C/ del Parque, 3 — Coca de longaniza de Graus</li>
+<li><strong>Lillas Pastia</strong> — C/ del Parque, 3 — Menú Carmen, 8 pases (sin bebida)</li>
+<li><strong>Revolution Track</strong> — Pza. Luis López Allué, 6 — Mojito Estrella</li></ol>
+<p class="credito">Sugerencia editorial: contrasta horarios y disponibilidad con cada local.</p>
+</section>
+<footer class="pie-guia">
+<p class="credito">Fuente: jornadas.hosteleriahuesca.com · Organiza: Asociación Provincial de Hostelería y Turismo de Huesca · Patrocina: DOP Somontano</p>
+<p class="credito">Sugerencia editorial: contrasta horarios y disponibilidad con cada local.</p>
+</footer>
+</main>
+</body>
+</html>
