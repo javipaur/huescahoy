@@ -1,0 +1,171 @@
+{
+  "name": "Reels semanales · Huesca en viñetas · Huesca Hoy",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000001",
+      "name": "Cron lunes 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 192],
+      "notes": "Un Reel por semana. Zona horaria del flujo: Europe/Madrid."
+    },
+    {
+      "parameters": {},
+      "id": "8a1b6d21-1000-4a11-9e01-000000000002",
+      "name": "Ejecutar a mano",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 432],
+      "notes": "Prepara el paquete y también pasa por el gate humano. Nunca publica directamente."
+    },
+    {
+      "parameters": {
+        "jsCode": "// La web calcula la semana ISO; aquí solo hace falta la fecha para pedir el guion.\n// Se calcula en Europe/Madrid para que el lunes cambie a las 00:00 locales y no a las UTC.\nconst ahora = new Date();\nconst partes = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Europe/Madrid',\n  year: 'numeric', month: '2-digit', day: '2-digit',\n}).formatToParts(ahora).reduce((acc, p) => ({ ...acc, [p.type]: p.value }), {});\nconst hoy = new Date(Date.UTC(Number(partes.year), Number(partes.month) - 1, Number(partes.day)));\nconst diaSemana = hoy.getUTCDay() || 7;\nhoy.setUTCDate(hoy.getUTCDate() - diaSemana + 1);\nreturn [{ json: { fecha: hoy.toISOString().slice(0, 10) } }];"
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000003",
+      "name": "Lunes de esta semana",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 192],
+      "notes": "Cualquier día de la semana devuelve el mismo lunes, así que el guion es estable."
+    },
+    {
+      "parameters": {
+        "url": "=https://huescahoy.javierpalacio.es/api/reels/{{ $json.fecha }}/guion",
+        "options": { "timeout": 60000 }
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000004",
+      "name": "Guion de la semana",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 192],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Solo entrega datos. No publica nada."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validación antes de pedir aprobación. Si el guion no trae fuentes,\n// notas de contraste o SRT, no se le pide a nadie que apruebe una chapuza.\nconst g = $input.first().json;\nif (!g || typeof g !== 'object') throw new Error('El endpoint de guion no devolvió un objeto.');\nfor (const k of ['serie', 'tituloSerie', 'gancho', 'cuerpo', 'remate', 'subtitulos', 'fuentes', 'notasContraste', 'credito', 'imagen', 'estadoIlustracion', 'srt', 'portada']) {\n  if (g[k] === undefined) throw new Error('Falta ' + k + ' en el guion.');\n}\nif (!Array.isArray(g.fuentes) || g.fuentes.length < 2) throw new Error('El guion necesita al menos dos fuentes.');\nif (!Array.isArray(g.notasContraste) || g.notasContraste.length === 0) throw new Error('El guion necesita notas de contraste.');\nif (!Array.isArray(g.subtitulos) || g.subtitulos.length < 3) throw new Error('Faltan subtítulos.');\nif (typeof g.srt !== 'string' || !g.srt.includes('-->')) throw new Error('El SRT no tiene marcas de tiempo.');\nif (!['placeholder', 'ia'].includes(g.estadoIlustracion)) throw new Error('Estado de ilustración desconocido: ' + g.estadoIlustracion);\n\nconst fuentes = g.fuentes.map((f) => '· ' + f.nombre + ' — ' + f.url).join('\\n');\nconst avisos = g.notasContraste.map((n) => '· ' + n).join('\\n');\nconst caption = [g.gancho, '', g.cuerpo.join(' '), '', g.remate, '', g.credito, '', 'Fuentes:', fuentes].join('\\n');\nif (caption.length > 2200) throw new Error('El pie supera 2200 caracteres (' + caption.length + ').');\n\nreturn [{\n  json: {\n    fecha: $('Lunes de esta semana').first().json.fecha,\n    serie: g.serie,\n    semana: g.semana,\n    titulo: g.titulo,\n    gancho: g.gancho,\n    remate: g.remate,\n    portada: 'https://huescahoy.javierpalacio.es' + g.portada,\n    srt: g.srt,\n    fuentes: g.fuentes,\n    notasContraste: g.notasContraste,\n    imagen: g.imagen,\n    estadoIlustracion: g.estadoIlustracion,\n    credito: g.credito,\n    caption,\n    revision: ['HUESCA EN VIÑETAS · SERIE ' + g.serie + ' · S' + g.semana, g.titulo, '', g.gancho, '', g.cuerpo.join(' '), '', g.remate, '', 'CRÉDITO: ' + g.credito, '', 'FUENTES:', fuentes, '', 'OJO CON ESTO:', avisos, '', g.estadoIlustracion === 'placeholder' ? 'La ilustración es un placeholder vectorial: revisa que el crédito no diga que es IA.' : 'Ilustración declarada como IA: verifica que no contenga texto ni falsifique una foto real.', 'Comprueba que la imagen no lleva texto incrustado y que los subtítulos cuadran con la duración.'].join('\\n'),\n  },\n}];"
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000005",
+      "name": "Preparar y validar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 192],
+      "notes": "Falla alto antes de molestar al revisor si el paquete está incompleto."
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "responseBody": "=Revisión recibida. Reel de la semana {{ $('Preparar y validar').first().json.semana }}.",
+        "options": {}
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000006",
+      "name": "Esperar aprobación humana",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [960, 192],
+      "webhookId": "8a1b6d21-1000-4a11-9e01-000000000006",
+      "notes": "Copiar la resume URL de este nodo y enviarla al revisor con el texto de «Preparar y validar». El revisor responde {\"aprobar\":true,\"nombre\":\"...\"}. Sin respuesta, no se publica nada."
+    },
+    {
+      "parameters": {
+        "jsCode": "// La respuesta del webhook puede venir en body (n8n) o directamente en json.\nconst r = $input.first().json || {};\nconst body = r.body || r;\nreturn [{ json: { aprobado: body.aprobar === true, revisor: String(body.nombre || 'sin nombre'), respuesta: body } }];"
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000007",
+      "name": "Leer aprobación",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 192]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "id": "c-1",
+              "leftValue": "={{ $json.aprobado }}",
+              "rightValue": "",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000008",
+      "name": "IF aprobado",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1440, 192]
+    },
+    {
+      "parameters": {
+        "jsCode": "const p = $('Preparar y validar').first().json;\nreturn [{\n  json: {\n    publicado: false,\n    aprobadoPor: $('Leer aprobación').first().json.revisor,\n    siguientePaso: 'Montar el Reel en el editor con la portada y el SRT, revisar el resultado y publicar manualmente.',\n    ...p,\n  },\n}];"
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000009",
+      "name": "Entregar paquete aprobado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1680, 96],
+      "notes": "Este flujo NO publica en Instagram. Prepara el paquete; la publicación la hace un humano o un flujo posterior con el vídeo ya montado."
+    },
+    {
+      "parameters": {
+        "jsCode": "const a = $('Leer aprobación').first().json;\nreturn [{ json: { publicado: false, aprobado: false, revisor: a.revisor, motivo: 'El revisor no aprobó el Reel de esta semana.' } }];"
+      },
+      "id": "8a1b6d21-1000-4a11-9e01-000000000010",
+      "name": "Fin · no aprobado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1680, 336],
+      "notes": "No hay publicación sin aprobación explícita."
+    }
+  ],
+  "connections": {
+    "Cron lunes 09:00": {
+      "main": [[{ "node": "Lunes de esta semana", "type": "main", "index": 0 }]]
+    },
+    "Ejecutar a mano": {
+      "main": [[{ "node": "Lunes de esta semana", "type": "main", "index": 0 }]]
+    },
+    "Lunes de esta semana": {
+      "main": [[{ "node": "Guion de la semana", "type": "main", "index": 0 }]]
+    },
+    "Guion de la semana": {
+      "main": [[{ "node": "Preparar y validar", "type": "main", "index": 0 }]]
+    },
+    "Preparar y validar": {
+      "main": [[{ "node": "Esperar aprobación humana", "type": "main", "index": 0 }]]
+    },
+    "Esperar aprobación humana": {
+      "main": [[{ "node": "Leer aprobación", "type": "main", "index": 0 }]]
+    },
+    "Leer aprobación": {
+      "main": [[{ "node": "IF aprobado", "type": "main", "index": 0 }]]
+    },
+    "IF aprobado": {
+      "main": [
+        [{ "node": "Entregar paquete aprobado", "type": "main", "index": 0 }],
+        [{ "node": "Fin · no aprobado", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid"
+  },
+  "notes": "Flujo semanal separado del carrusel diario. Gate humano obligatorio. No publica automáticamente en Instagram."
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!-- Viñeta B · relato histórico · Batalla de Alcoraz, 1096 -->
+  <!-- Ilustración vectorial de línea clara. SIN TEXTO. El texto se añade como capa en /api/reels. -->
+  <rect width="1080" height="1920" fill="#6fa8c7"/>
+
+  <!-- Banda dorada del cielo -->
+  <rect y="700" width="1080" height="260" fill="#f2cf7d"/>
+  <circle cx="820" cy="600" r="90" fill="#f7e3a8" stroke="#1c2b22" stroke-width="8"/>
+
+  <!-- Pirineos al fondo -->
+  <g stroke="#1c2b22" stroke-width="9" stroke-linejoin="round">
+    <path d="M0 960 L180 700 L330 900 L470 640 L640 880 L820 660 L1080 940 V1100 H0Z" fill="#8aa196"/>
+    <path d="M0 1040 L200 820 L360 990 L560 780 L760 1000 L940 830 L1080 990 V1160 H0Z" fill="#5d7266"/>
+  </g>
+
+  <!-- Colinas -->
+  <g stroke="#1c2b22" stroke-width="9">
+    <path d="M0 1180 q270 -140 540 0 q270 140 540 0 V1450 H0Z" fill="#b99b72"/>
+    <path d="M0 1360 q270 -110 540 0 q270 110 540 0 V1650 H0Z" fill="#d8c3a0"/>
+  </g>
+
+  <!-- Torre de la catedral al fondo -->
+  <g stroke="#1c2b22" stroke-width="8" stroke-linejoin="round">
+    <rect x="120" y="980" width="90" height="230" fill="#cbb28d"/>
+    <path d="M120 980 L165 900 L210 980Z" fill="#b99b72"/>
+    <rect x="148" y="1060" width="34" height="60" fill="#3a4a3d"/>
+  </g>
+
+  <!-- Caballero a caballo -->
+  <g stroke="#1c2b22" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cuerpo del caballo -->
+    <path d="M420 1420 q60 -70 150 -60 l100 -20 q40 -10 55 30 l-10 60 q-50 20 -110 5 l-90 25 q-60 15 -95 -40Z" fill="#3a4a3d"/>
+    <!-- Patas -->
+    <path d="M470 1450 l-30 130 l50 5 l25 -110 M620 1440 l20 140 l50 -5 l-20 -130 M700 1430 l40 120 l45 -15 l-45 -125" fill="#3a4a3d"/>
+    <!-- Cuello y cabeza -->
+    <path d="M725 1360 q35 -80 80 -95 q30 -5 40 25 l-20 45 q-30 45 -70 60Z" fill="#3a4a3d"/>
+    <path d="M845 1265 q25 -15 40 5 l-15 25Z" fill="#e8a97d"/>
+    <!-- Cola -->
+    <path d="M420 1400 q-70 -20 -90 60 q40 -20 80 5Z" fill="#1c2b22"/>
+    <!-- Jinete -->
+    <circle cx="560" cy="1240" r="38" fill="#e8a97d"/>
+    <path d="M522 1236 q38 -55 76 0 l-8 -40 h-60Z" fill="#8aa196"/>
+    <path d="M520 1280 q40 -20 80 0 l-10 90 h-60Z" fill="#c65f3c"/>
+    <path d="M600 1300 l70 -30" stroke-width="14"/>
+    <!-- Estandarte con cruz roja (Cruz de Alcoraz) -->
+    <path d="M670 1270 V900" stroke-width="14"/>
+    <path d="M670 910 h170 v150 h-170Z" fill="#f5e9d0"/>
+    <path d="M745 925 v115 M700 982 h90" stroke="#c65f3c" stroke-width="22"/>
+  </g>
+
+  <!-- Polvo y movimiento -->
+  <g stroke="#f5e9d0" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M300 1520 q-60 10 -100 -20 M330 1570 q-80 15 -130 -10 M820 1540 q70 5 110 -25"/>
+  </g>
+</svg>
