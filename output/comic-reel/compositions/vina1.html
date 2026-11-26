@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      src: url("assets/fonts/Sora-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ecf3ef; }
+    #rays { position: absolute; inset: 0; }
+    .bubble1 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 44px; fill: #12281b; }
+    .label1 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 32px; fill: #5d7266; }
+  </style>
+  <div id="root" data-composition-id="vina1" data-width="1080" data-height="1920">
+    <svg id="rays" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+      <defs>
+        <pattern id="dots1" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r="3" fill="#16a34a" opacity=".16" />
+        </pattern>
+        <radialGradient id="sun1" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#a7e8c4" />
+          <stop offset="100%" stop-color="#ecf3ef" />
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#sun1)" />
+      <g fill="none" stroke="#16a34a" stroke-width="30" opacity=".12">
+        <path d="M540 180 L120 1180" /><path d="M540 180 L300 1320" />
+        <path d="M540 180 L540 1380" /><path d="M540 180 L780 1320" />
+        <path d="M540 180 L960 1180" />
+      </g>
+      <g id="panel">
+        <rect x="130" y="330" width="760" height="850" rx="30" fill="#ffffff" stroke="#12281b" stroke-width="12" />
+        <rect x="150" y="350" width="720" height="810" rx="20" fill="url(#dots1)" />
+        <g id="boil1">
+          <rect x="150" y="350" width="720" height="92" rx="12" fill="#128341" />
+          <text x="510" y="414" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-weight="800" font-size="30" letter-spacing="1">JORNADAS GASTRONÓMICAS · HUESCA</text>
+          <g id="num29">
+            <text x="200" y="620" fill="#12281b" font-family="Sora, sans-serif" font-weight="800" font-size="140">29</text>
+            <text class="label1" x="202" y="668">SITIOS</text>
+          </g>
+          <g id="num38">
+            <text x="560" y="620" fill="#16a34a" font-family="Sora, sans-serif" font-weight="800" font-size="140">38</text>
+            <text class="label1" x="562" y="668">PLATOS</text>
+          </g>
+          <g id="plate1">
+            <ellipse cx="460" cy="790" rx="235" ry="72" fill="#ffffff" stroke="#12281b" stroke-width="10" />
+            <ellipse cx="460" cy="784" rx="190" ry="47" fill="#ecf3ef" stroke="#12281b" stroke-width="7" />
+            <g id="foie-cone">
+              <path d="M326 708 L430 708 L378 792 Z" fill="#d8b36a" stroke="#12281b" stroke-width="8" stroke-linejoin="round" />
+              <path d="M341 715 L415 715 L378 774 Z" fill="#f3e1b8" />
+              <path d="M350 728 Q378 702 406 728 Q388 756 362 748 Z" fill="#b97a4a" stroke="#12281b" stroke-width="6" stroke-linejoin="round" />
+              <path d="M362 732 Q378 718 394 732" fill="none" stroke="#f6efe0" stroke-width="5" stroke-linecap="round" />
+              <path d="M378 792 L378 800" stroke="#12281b" stroke-width="7" stroke-linecap="round" />
+            </g>
+            <g id="shrimp-toast">
+              <path d="M470 718 Q470 702 486 702 L560 702 Q576 702 576 718 L576 776 Q576 790 562 790 L484 790 Q470 790 470 776 Z" fill="#c58f4a" stroke="#12281b" stroke-width="8" stroke-linejoin="round" />
+              <path d="M482 716 Q482 710 490 710 L556 710 Q564 710 564 716 L564 770 Q564 778 556 778 L490 778 Q482 778 482 770 Z" fill="#eddcb6" />
+              <path d="M492 754 Q510 736 548 742 Q560 746 552 758 Q526 770 500 764 Z" fill="#f3e6c8" />
+              <path d="M496 758 Q506 726 532 726 Q552 726 556 744 Q550 762 526 762 Q508 762 498 754 Z" fill="#e6977c" stroke="#12281b" stroke-width="6" stroke-linejoin="round" />
+              <path d="M498 754 L478 764 L496 770 Z" fill="#e6977c" stroke="#12281b" stroke-width="5" stroke-linejoin="round" />
+              <path d="M508 744 Q524 734 540 744" fill="none" stroke="#f6efe0" stroke-width="5" stroke-linecap="round" />
+              <circle cx="552" cy="752" r="6" fill="#16a34a" />
+            </g>
+          </g>
+          <g id="balloon1">
+            <path d="M176 940 Q150 940 150 974 L150 1080 Q150 1114 184 1114 L726 1114 Q760 1114 760 1080 L760 974 Q760 940 726 940 Z" fill="#ffffff" stroke="#12281b" stroke-width="10" />
+            <path d="M310 1112 L282 1168 L368 1112 Z" fill="#ffffff" stroke="#12281b" stroke-width="10" stroke-linejoin="round" />
+            <text class="bubble1" x="455" y="1010" text-anchor="middle">29 sitios. 38 platos.</text>
+            <text class="bubble1" x="455" y="1070" text-anchor="middle">Tapas desde 2,70 €.</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#panel", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power4.out" }, 0.1);
+      tl.fromTo("#num29", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 0.3);
+      tl.fromTo("#num38", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 1.1);
+      tl.fromTo("#plate1", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.4);
+      tl.fromTo("#foie-cone", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.9);
+      tl.fromTo("#shrimp-toast", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 1.4);
+      tl.fromTo("#balloon1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.4);
+      let seed = 11;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let t = 0; t < 7.9; t += 1 / 12) {
+        tl.set("#boil1", { x: (rnd() - 0.5) * 3, y: (rnd() - 0.5) * 3 }, t);
+      }
+      window.__timelines["vina1"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

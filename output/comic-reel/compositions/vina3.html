@@ -1,0 +1,138 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      src: url("assets/fonts/Sora-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ecf3ef; }
+    #rays { position: absolute; inset: 0; }
+    .local3 { font-family: Sora, sans-serif; font-weight: 700; font-size: 32px; fill: #12281b; }
+    .dish3 { font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px; fill: #5d7266; }
+    .sub3 { font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; fill: #5d7266; }
+    .price3 { font-family: Sora, sans-serif; font-weight: 800; font-size: 34px; fill: #ffffff; }
+  </style>
+  <div id="root" data-composition-id="vina3" data-width="1080" data-height="1920">
+    <svg id="rays" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+      <defs>
+        <pattern id="dots3" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r="3" fill="#16a34a" opacity=".16" />
+        </pattern>
+        <radialGradient id="sun3" cx="50%" cy="40%" r="62%">
+          <stop offset="0%" stop-color="#a7e8c4" />
+          <stop offset="100%" stop-color="#ecf3ef" />
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#sun3)" />
+      <g fill="none" stroke="#16a34a" stroke-width="30" opacity=".12">
+        <path d="M540 160 L140 1300" /><path d="M540 160 L940 1300" />
+      </g>
+      <g id="panel3">
+        <rect x="130" y="330" width="760" height="850" rx="30" fill="#ffffff" stroke="#12281b" stroke-width="12" />
+        <rect x="150" y="350" width="720" height="810" rx="20" fill="url(#dots3)" />
+        <g id="boil3">
+          <g id="pageA">
+            <rect x="150" y="350" width="720" height="86" rx="12" fill="#128341" />
+            <text x="510" y="408" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-weight="800" font-size="30" letter-spacing="1">TAPAS Y MENÚ · 3 PARADAS</text>
+            <g id="cardA1">
+              <rect x="166" y="470" width="688" height="180" rx="18" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+              <rect x="180" y="498" width="126" height="74" rx="14" fill="#128341" />
+              <text class="price3" x="243" y="547" text-anchor="middle">2,70 €</text>
+              <text class="local3" x="330" y="526">La Vermouterie</text>
+              <text class="dish3" x="330" y="570">Cucurucho de foie</text>
+            </g>
+            <g id="cardA2">
+              <rect x="166" y="680" width="688" height="180" rx="18" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+              <rect x="180" y="708" width="126" height="74" rx="14" fill="#128341" />
+              <text class="price3" x="243" y="757" text-anchor="middle">2,80 €</text>
+              <text class="local3" x="330" y="736">Café Bar Roma</text>
+              <text class="dish3" x="330" y="780">Gamba con bechamel</text>
+            </g>
+            <g id="cardA3">
+              <rect x="166" y="890" width="688" height="180" rx="18" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+              <rect x="180" y="918" width="126" height="74" rx="14" fill="#128341" />
+              <text class="price3" x="243" y="967" text-anchor="middle">19 €</text>
+              <text class="local3" x="330" y="946">Restaurante Mérida</text>
+              <text class="dish3" x="330" y="990">Menú Autumnus</text>
+              <text class="sub3" x="330" y="1028">lun–vie · sáb–dom 25 €</text>
+            </g>
+            <g id="footerA">
+              <rect x="166" y="1090" width="688" height="70" rx="16" fill="#a7e8c4" stroke="#12281b" stroke-width="7" />
+              <text class="sub3" x="510" y="1136" text-anchor="middle">Reserva en cada local · ver horarios</text>
+            </g>
+          </g>
+          <g id="pageB">
+            <rect x="150" y="350" width="720" height="86" rx="12" fill="#128341" />
+            <text x="510" y="408" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-weight="800" font-size="30" letter-spacing="1">MENÚS DE GALA · 3 PARADAS</text>
+            <g id="cardB1">
+              <rect x="166" y="470" width="688" height="180" rx="18" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+              <rect x="180" y="498" width="126" height="74" rx="14" fill="#128341" />
+              <text class="price3" x="243" y="547" text-anchor="middle">15 €</text>
+              <text class="local3" x="330" y="526">Café del Arte</text>
+              <text class="dish3" x="330" y="570">Coca de longaniza de Graus</text>
+            </g>
+            <g id="cardB2">
+              <rect x="166" y="680" width="688" height="180" rx="18" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+              <rect x="180" y="708" width="126" height="74" rx="14" fill="#128341" />
+              <text class="price3" x="243" y="757" text-anchor="middle">50 €</text>
+              <text class="local3" x="330" y="736">Restaurante Martín Viejo</text>
+              <text class="dish3" x="330" y="780">Menú Gala Estrellas</text>
+              <text class="sub3" x="330" y="818">(con bebida)</text>
+            </g>
+            <g id="cardB3">
+              <rect x="166" y="890" width="688" height="180" rx="18" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+              <rect x="180" y="918" width="126" height="74" rx="14" fill="#128341" />
+              <text class="price3" x="243" y="967" text-anchor="middle">85 €</text>
+              <text class="local3" x="330" y="946">Lillas Pastia</text>
+              <text class="dish3" x="330" y="990">Menú Carmen, 8 pases</text>
+              <text class="sub3" x="330" y="1028">(sin bebida)</text>
+            </g>
+            <g id="footerB">
+              <rect x="166" y="1090" width="688" height="70" rx="16" fill="#a7e8c4" stroke="#12281b" stroke-width="7" />
+              <text class="sub3" x="510" y="1136" text-anchor="middle">Reserva en cada local · ver horarios</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const DUR = 23.9;
+      tl.fromTo("#panel3", { y: 40 }, { y: 0, duration: 0.4, ease: "power4.out" }, 0.05);
+      tl.set("#pageB", { opacity: 0, x: 40 }, 0);
+
+      tl.fromTo("#cardA1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.5);
+      tl.fromTo("#cardA2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 2.9);
+      tl.fromTo("#cardA3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 6.0);
+      tl.fromTo("#footerA", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 8.4);
+
+      tl.to("#pageA", { opacity: 0, x: -30, duration: 0.35, ease: "power2.in" }, 10.05);
+      tl.to("#pageB", { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 10.4);
+
+      tl.fromTo("#cardB1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 11.0);
+      tl.fromTo("#cardB2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 13.9);
+      tl.fromTo("#cardB3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 18.6);
+      tl.fromTo("#footerB", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 21.6);
+
+      let seed = 37;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let t = 0; t < 10.4; t += 1 / 12) {
+        tl.set("#boil3", { x: (rnd() - 0.5) * 2.5, y: (rnd() - 0.5) * 2.5 }, t);
+      }
+      for (let t = 10.4; t < DUR; t += 1 / 12) {
+        tl.set("#boil3", { x: (rnd() - 0.5) * 2.5, y: (rnd() - 0.5) * 2.5 }, t);
+      }
+      window.__timelines["vina3"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

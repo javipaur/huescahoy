@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      src: url("assets/fonts/Sora-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ecf3ef; }
+    #rays { position: absolute; inset: 0; }
+    .bubble4 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 34px; fill: #12281b; }
+    .url4 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 30px; fill: #128341; }
+  </style>
+  <div id="root" data-composition-id="vina4" data-width="1080" data-height="1920">
+    <svg id="rays" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+      <defs>
+        <pattern id="dots4" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r="3" fill="#16a34a" opacity=".16" />
+        </pattern>
+        <radialGradient id="sun4" cx="50%" cy="40%" r="62%">
+          <stop offset="0%" stop-color="#a7e8c4" />
+          <stop offset="100%" stop-color="#ecf3ef" />
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#sun4)" />
+      <g fill="none" stroke="#16a34a" stroke-width="30" opacity=".12">
+        <path d="M540 160 L140 1300" /><path d="M540 160 L940 1300" />
+      </g>
+      <g id="panel4">
+        <rect x="140" y="330" width="640" height="850" rx="30" fill="#ffffff" stroke="#12281b" stroke-width="12" />
+        <rect x="158" y="348" width="604" height="814" rx="20" fill="url(#dots4)" />
+        <g id="boil4">
+          <rect x="158" y="348" width="604" height="86" rx="12" fill="#128341" />
+          <text x="460" y="406" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-weight="800" font-size="34" letter-spacing="1">PARA LLEVARTE</text>
+          <g id="guide4">
+            <rect x="330" y="470" width="260" height="84" rx="14" fill="#ffffff" stroke="#12281b" stroke-width="7" />
+            <rect x="346" y="486" width="228" height="14" rx="7" fill="#128341" />
+            <text x="460" y="534" text-anchor="middle" fill="#12281b" font-family="Sora, sans-serif" font-weight="800" font-size="30">GUÍA RÁPIDA</text>
+          </g>
+          <g id="platter4">
+            <ellipse cx="460" cy="700" rx="230" ry="110" fill="#ffffff" stroke="#12281b" stroke-width="10" />
+            <ellipse cx="460" cy="695" rx="195" ry="82" fill="#ecf3ef" stroke="#12281b" stroke-width="6" />
+            <g id="cone4">
+              <path d="M300 650 L390 650 L345 736 Z" fill="#d8b36a" stroke="#12281b" stroke-width="7" stroke-linejoin="round" />
+              <path d="M314 657 L376 657 L345 720 Z" fill="#f3e1b8" />
+              <path d="M322 669 Q345 645 368 669 Q352 696 328 688 Z" fill="#b97a4a" stroke="#12281b" stroke-width="5" stroke-linejoin="round" />
+              <path d="M345 736 L345 742" stroke="#12281b" stroke-width="6" stroke-linecap="round" />
+            </g>
+            <g id="toast4">
+              <path d="M432 650 Q432 636 446 636 L532 636 Q546 636 546 650 L546 714 Q546 728 532 728 L446 728 Q432 728 432 714 Z" fill="#c58f4a" stroke="#12281b" stroke-width="7" stroke-linejoin="round" />
+              <path d="M443 648 Q443 644 449 644 L529 644 Q535 644 535 648 L535 710 Q535 716 529 716 L449 716 Q443 716 443 710 Z" fill="#eddcb6" />
+              <path d="M450 702 Q466 686 506 692 Q520 696 512 706 Q484 718 456 710 Z" fill="#f3e6c8" />
+              <path d="M456 704 Q464 678 488 678 Q508 678 512 694 Q506 712 484 712 Q466 712 456 704 Z" fill="#e6977c" stroke="#12281b" stroke-width="5" stroke-linejoin="round" />
+              <path d="M456 704 L438 712 L454 718 Z" fill="#e6977c" stroke="#12281b" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="508" cy="702" r="5" fill="#16a34a" />
+            </g>
+            <g id="coca4">
+              <path d="M350 744 Q350 728 368 728 L552 728 Q570 728 570 744 L570 766 Q570 780 552 780 L368 780 Q350 780 350 766 Z" fill="#d8b36a" stroke="#12281b" stroke-width="7" stroke-linejoin="round" />
+              <path d="M362 744 Q362 738 370 738 L550 738 Q558 738 558 744 L558 764 Q558 770 550 770 L370 770 Q362 770 362 764 Z" fill="#f3e1b8" />
+              <g fill="#b97a4a" stroke="#12281b" stroke-width="4">
+                <circle cx="398" cy="754" r="13" />
+                <circle cx="447" cy="754" r="13" />
+                <circle cx="496" cy="754" r="13" />
+                <circle cx="538" cy="754" r="11" />
+              </g>
+              <path d="M386 762 Q460 776 536 760" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+            </g>
+          </g>
+          <g id="balloon4">
+            <rect x="170" y="900" width="600" height="210" rx="24" fill="#ffffff" stroke="#12281b" stroke-width="10" />
+            <path d="M300 1108 L272 1160 L360 1108 Z" fill="#ffffff" stroke="#12281b" stroke-width="10" stroke-linejoin="round" />
+            <text class="bubble4" x="470" y="956" text-anchor="middle">GUARDA ESTA GUÍA</text>
+            <text class="bubble4" x="470" y="1012" text-anchor="middle">y etiqueta con quién vas</text>
+            <text class="url4" x="470" y="1072" text-anchor="middle">jornadas.hosteleriahuesca.com</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#panel4", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, 0.05);
+      tl.fromTo("#guide4", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.2);
+      tl.fromTo("#platter4", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.35);
+      tl.fromTo("#cone4", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.7);
+      tl.fromTo("#toast4", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.95);
+      tl.fromTo("#coca4", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.85);
+      tl.fromTo("#balloon4", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.0);
+      let seed = 53;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let t = 0; t < 3.8; t += 1 / 12) {
+        tl.set("#boil4", { x: (rnd() - 0.5) * 2.5, y: (rnd() - 0.5) * 2.5 }, t);
+      }
+      window.__timelines["vina4"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Sora";
+      src: url("assets/fonts/Sora-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Manrope";
+      src: url("assets/fonts/Manrope-latin.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ecf3ef; }
+    #rays { position: absolute; inset: 0; }
+    .bubble2 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 38px; fill: #12281b; }
+    .tag2 { font-family: Manrope, sans-serif; font-weight: 800; font-size: 30px; fill: #5d7266; }
+  </style>
+  <div id="root" data-composition-id="vina2" data-width="1080" data-height="1920">
+    <svg id="rays" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+      <defs>
+        <pattern id="dots2" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r="3" fill="#16a34a" opacity=".16" />
+        </pattern>
+        <radialGradient id="sun2" cx="50%" cy="42%" r="62%">
+          <stop offset="0%" stop-color="#a7e8c4" />
+          <stop offset="100%" stop-color="#ecf3ef" />
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#sun2)" />
+      <g fill="none" stroke="#16a34a" stroke-width="30" opacity=".12">
+        <path d="M540 120 L120 1300" /><path d="M540 120 L960 1300" />
+        <path d="M540 120 L540 1400" />
+      </g>
+      <g id="panel2">
+        <rect x="130" y="330" width="760" height="850" rx="30" fill="#ffffff" stroke="#12281b" stroke-width="12" />
+        <rect x="150" y="350" width="720" height="810" rx="20" fill="url(#dots2)" />
+        <g id="boil2">
+          <rect x="150" y="350" width="720" height="92" rx="12" fill="#128341" />
+          <text x="510" y="414" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-weight="800" font-size="30" letter-spacing="1">GALA DE LA GUÍA MICHELIN</text>
+          <g id="calendar2">
+            <rect x="300" y="500" width="420" height="300" rx="12" fill="#ffffff" stroke="#12281b" stroke-width="10" />
+            <rect x="300" y="500" width="420" height="80" fill="#128341" />
+            <text x="510" y="558" text-anchor="middle" fill="#ffffff" font-family="Sora, sans-serif" font-weight="800" font-size="36">NOVIEMBRE</text>
+            <g fill="#5d7266">
+              <circle cx="356" cy="620" r="7" /><circle cx="440" cy="620" r="7" /><circle cx="524" cy="620" r="7" /><circle cx="608" cy="620" r="7" /><circle cx="692" cy="620" r="7" />
+              <circle cx="356" cy="680" r="7" /><circle cx="440" cy="680" r="7" /><circle cx="524" cy="680" r="7" /><circle cx="608" cy="680" r="7" /><circle cx="692" cy="680" r="7" />
+              <circle cx="356" cy="740" r="7" /><circle cx="440" cy="740" r="7" /><circle cx="608" cy="740" r="7" /><circle cx="692" cy="740" r="7" />
+            </g>
+            <rect x="488" y="706" width="72" height="72" rx="10" fill="#a7e8c4" stroke="#12281b" stroke-width="8" />
+            <text x="524" y="760" text-anchor="middle" fill="#12281b" font-family="Sora, sans-serif" font-weight="800" font-size="42">26</text>
+          </g>
+          <g id="led2">
+            <circle cx="800" cy="590" r="64" fill="#a7e8c4" opacity=".55" />
+            <circle cx="800" cy="590" r="52" fill="none" stroke="#16a34a" stroke-width="6" />
+            <polygon points="800,542 812,574 846,575 819,596 828,629 800,610 772,629 781,596 754,575 788,574" fill="#16a34a" stroke="#12281b" stroke-width="6" stroke-linejoin="round" />
+            <text x="800" y="690" text-anchor="middle" fill="#128341" font-family="Sora, sans-serif" font-weight="800" font-size="34">LED</text>
+          </g>
+          <g id="tag19">
+            <rect x="160" y="770" width="260" height="68" rx="18" fill="#ffffff" stroke="#16a34a" stroke-width="8" />
+            <text x="290" y="820" text-anchor="middle" fill="#128341" font-family="Sora, sans-serif" font-weight="800" font-size="38">19 €</text>
+            <text class="tag2" x="290" y="868" text-anchor="middle">MENÚS DESDE</text>
+          </g>
+          <g id="tag85">
+            <rect x="500" y="770" width="260" height="68" rx="18" fill="#ffffff" stroke="#16a34a" stroke-width="8" />
+            <text x="630" y="820" text-anchor="middle" fill="#128341" font-family="Sora, sans-serif" font-weight="800" font-size="38">85 €</text>
+            <text class="tag2" x="630" y="868" text-anchor="middle">MENÚ DE GALA</text>
+          </g>
+          <g id="balloon2">
+            <rect x="150" y="940" width="600" height="150" rx="22" fill="#ffffff" stroke="#12281b" stroke-width="10" />
+            <path d="M280 1088 L252 1140 L340 1088 Z" fill="#ffffff" stroke="#12281b" stroke-width="10" stroke-linejoin="round" />
+            <text class="bubble2" x="450" y="1004" text-anchor="middle">Menús desde 19 €,</text>
+            <text class="bubble2" x="450" y="1062" text-anchor="middle">de gala hasta 85 €.</text>
+          </g>
+          <g id="fecha2">
+            <rect x="150" y="1140" width="600" height="72" rx="16" fill="#128341" />
+            <text x="450" y="1188" text-anchor="middle" fill="#ffffff" font-family="Manrope, sans-serif" font-weight="800" font-size="30">jue 26 nov – mar 1 dic 2026</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#panel2", { y: 40 }, { y: 0, duration: 0.45, ease: "power4.out" }, 0);
+      tl.fromTo("#calendar2", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.25);
+      tl.fromTo("#fecha2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.5);
+      tl.fromTo("#led2", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 3.3);
+      tl.fromTo("#balloon2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.0);
+      tl.fromTo("#tag19", { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.6);
+      tl.fromTo("#tag85", { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 6.0);
+      let seed = 23;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let t = 0; t < 8.9; t += 1 / 12) {
+        tl.set("#boil2", { x: (rnd() - 0.5) * 3, y: (rnd() - 0.5) * 3 }, t);
+      }
+      window.__timelines["vina2"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

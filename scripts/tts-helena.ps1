@@ -4,7 +4,8 @@ param(
   [Parameter(Mandatory = $true)]
   [string]$OutputDir,
   [string]$VoiceName = "Microsoft Helena Desktop",
-  [int]$Rate = 0
+  [int]$Rate = 0,
+  [int]$Volume = 100
 )
 
 # Synthesizes one WAV per line with the local SAPI 5 voice Microsoft Helena Desktop.
@@ -21,7 +22,7 @@ if ($null -eq $voice) {
 }
 $synth.SelectVoice($VoiceName)
 $synth.Rate = $Rate
-$synth.Volume = 100
+$synth.Volume = $Volume
 
 if (-not (Test-Path $OutputDir)) {
   New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null

@@ -1,0 +1,681 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 2,
+    "findings": [
+      {
+        "selector": "#boil > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina1.html",
+        "bbox": {
+          "x": 149.59,
+          "y": 287.47,
+          "width": 719.43,
+          "height": 39
+        },
+        "time": 1.028,
+        "rect": {
+          "left": 149.59,
+          "top": 287.47,
+          "right": 869.02,
+          "bottom": 326.47,
+          "width": 719.43,
+          "height": 39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "JORNADAS GASTRONÓMICAS · HUESCA",
+        "message": "<text> \"JORNADAS GASTRONÓMICAS · HUESCA\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.028,
+        "lastSeen": 5.139,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.028,
+          5.139
+        ]
+      },
+      {
+        "selector": "#num38 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina1.html",
+        "bbox": {
+          "x": 878.56,
+          "y": 995.15,
+          "width": 166.86,
+          "height": 168
+        },
+        "time": 3.083,
+        "rect": {
+          "left": 878.56,
+          "top": 995.15,
+          "right": 1045.42,
+          "bottom": 1163.15,
+          "width": 166.86,
+          "height": 168
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "38",
+        "message": "<text> \"38\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.083,
+        "lastSeen": 5.139,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.083,
+          5.139
+        ]
+      },
+      {
+        "selector": "#num38 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina1.html",
+        "bbox": {
+          "x": 880.56,
+          "y": 1143.15,
+          "width": 133.5,
+          "height": 46
+        },
+        "time": 3.083,
+        "rect": {
+          "left": 880.56,
+          "top": 1143.15,
+          "right": 1014.06,
+          "bottom": 1189.15,
+          "width": 133.5,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PLATOS",
+        "message": "<text> \"PLATOS\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.083,
+        "lastSeen": 5.139,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.083,
+          5.139
+        ]
+      },
+      {
+        "selector": "#boil > g:nth-of-type(6) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina1.html",
+        "bbox": {
+          "x": 359.17,
+          "y": 1196.05,
+          "width": 462.77,
+          "height": 69
+        },
+        "time": 3.083,
+        "rect": {
+          "left": 359.17,
+          "top": 1196.05,
+          "right": 821.94,
+          "bottom": 1265.05,
+          "width": 462.77,
+          "height": 69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "29 sitios. 38 platos.",
+        "message": "<text> \"29 sitios. 38 platos.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.083,
+        "lastSeen": 5.139,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.083,
+          5.139
+        ]
+      },
+      {
+        "selector": "#boil > g:nth-of-type(6) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina1.html",
+        "bbox": {
+          "x": 357.14,
+          "y": 1256.05,
+          "width": 466.83,
+          "height": 69
+        },
+        "time": 3.083,
+        "rect": {
+          "left": 357.14,
+          "top": 1256.05,
+          "right": 823.97,
+          "bottom": 1325.05,
+          "width": 466.83,
+          "height": 69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Tapas desde 2,70 €.",
+        "message": "<text> \"Tapas desde 2,70 €.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.083,
+        "lastSeen": 5.139,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.083,
+          5.139
+        ]
+      },
+      {
+        "selector": "#tag85 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina2.html",
+        "bbox": {
+          "x": 839.67,
+          "y": 897.66,
+          "width": 66.19,
+          "height": 38
+        },
+        "time": 11.306,
+        "rect": {
+          "left": 839.67,
+          "top": 897.66,
+          "right": 905.86,
+          "bottom": 935.66,
+          "width": 66.19,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "85 €",
+        "message": "<text> \"85 €\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.306,
+        "lastSeen": 13.361,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.306,
+          13.361
+        ]
+      },
+      {
+        "selector": "#tag85 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina2.html",
+        "bbox": {
+          "x": 790.96,
+          "y": 981.66,
+          "width": 163.62,
+          "height": 34
+        },
+        "time": 11.306,
+        "rect": {
+          "left": 790.96,
+          "top": 981.66,
+          "right": 954.58,
+          "bottom": 1015.66,
+          "width": 163.62,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "GALA HASTA",
+        "message": "<text> \"GALA HASTA\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.306,
+        "lastSeen": 13.361,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.306,
+          13.361
+        ]
+      },
+      {
+        "selector": "#boil2 > g:nth-of-type(5) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina2.html",
+        "bbox": {
+          "x": 324.74,
+          "y": 1361.25,
+          "width": 582.03,
+          "height": 66
+        },
+        "time": 13.361,
+        "rect": {
+          "left": 324.74,
+          "top": 1361.25,
+          "right": 906.77,
+          "bottom": 1427.25,
+          "width": 582.03,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Tapas, menús desde 19 €,",
+        "message": "<text> \"Tapas, menús desde 19 €,\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.361,
+        "lastSeen": 13.361,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.361
+        ]
+      },
+      {
+        "selector": "#boil2 > g:nth-of-type(5) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina2.html",
+        "bbox": {
+          "x": 434.33,
+          "y": 1419.25,
+          "width": 362.84,
+          "height": 66
+        },
+        "time": 13.361,
+        "rect": {
+          "left": 434.33,
+          "top": 1419.25,
+          "right": 797.17,
+          "bottom": 1485.25,
+          "width": 362.84,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "gala hasta 85 €.",
+        "message": "<text> \"gala hasta 85 €.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.361,
+        "lastSeen": 13.361,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.361
+        ]
+      },
+      {
+        "selector": "#fecha > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina2.html",
+        "bbox": {
+          "x": 350.96,
+          "y": 1279.5,
+          "width": 389.58,
+          "height": 41
+        },
+        "time": 13.361,
+        "rect": {
+          "left": 350.96,
+          "top": 1279.5,
+          "right": 740.54,
+          "bottom": 1320.5,
+          "width": 389.58,
+          "height": 41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "jue 26 nov – mar 1 dic 2026",
+        "message": "<text> \"jue 26 nov – mar 1 dic 2026\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.361,
+        "lastSeen": 13.361,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.361
+        ]
+      },
+      {
+        "selector": "#telefono > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina3.html",
+        "bbox": {
+          "x": 666.06,
+          "y": 1277.04,
+          "width": 41.99,
+          "height": 24.62
+        },
+        "time": 15.417,
+        "rect": {
+          "left": 666.06,
+          "top": 1277.04,
+          "right": 708.05,
+          "bottom": 1301.66,
+          "width": 41.99,
+          "height": 24.62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "GUÍA",
+        "message": "<text> \"GUÍA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.417,
+        "lastSeen": 17.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.417,
+          17.472
+        ]
+      },
+      {
+        "selector": "#balloon3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina3.html",
+        "bbox": {
+          "x": 317.52,
+          "y": 1374.27,
+          "width": 550.47,
+          "height": 65
+        },
+        "time": 17.472,
+        "rect": {
+          "left": 317.52,
+          "top": 1374.27,
+          "right": 867.99,
+          "bottom": 1439.27,
+          "width": 550.47,
+          "height": 65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "GUARDA ESTA GUÍA 📌",
+        "message": "<text> \"GUARDA ESTA GUÍA 📌\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.472,
+        "lastSeen": 17.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.472
+        ]
+      },
+      {
+        "selector": "#balloon3 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina3.html",
+        "bbox": {
+          "x": 324.23,
+          "y": 1432.27,
+          "width": 537.05,
+          "height": 65
+        },
+        "time": 17.472,
+        "rect": {
+          "left": 324.23,
+          "top": 1432.27,
+          "right": 861.28,
+          "bottom": 1497.27,
+          "width": 537.05,
+          "height": 65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "y etiqueta con quién vas",
+        "message": "<text> \"y etiqueta con quién vas\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.472,
+        "lastSeen": 17.472,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.472
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.028,
+        "selector": "#vina1 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -256.25,
+          "top": 236.67,
+          "right": 987.36,
+          "bottom": 1351.47,
+          "width": 1243.62,
+          "height": 1114.8
+        },
+        "containerSelector": "#vina1 > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 256.25
+        },
+        "dataAttributes": {
+          "data-svg-origin": "365.7735900878906 887.320068359375"
+        },
+        "sourceFile": "compositions/vina1.html",
+        "bbox": {
+          "x": -256.25,
+          "y": 236.67,
+          "width": 1243.62,
+          "height": 1114.8
+        },
+        "firstSeen": 1.028,
+        "lastSeen": 5.139,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.028,
+          3.083,
+          5.139
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.417,
+        "selector": "#vina3 > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 117.38,
+          "top": 443.23,
+          "right": 1128.58,
+          "bottom": 1538,
+          "width": 1011.19,
+          "height": 1094.76
+        },
+        "containerSelector": "#vina3 > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 48.58
+        },
+        "dataAttributes": {
+          "data-svg-origin": "618.5999755859375 906.4000244140625"
+        },
+        "sourceFile": "compositions/vina3.html",
+        "bbox": {
+          "x": 117.38,
+          "y": 443.23,
+          "width": 1011.19,
+          "height": 1094.76
+        },
+        "firstSeen": 15.417,
+        "lastSeen": 17.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.417,
+          17.472
+        ]
+      }
+    ],
+    "duration": 18.5,
+    "samples": [
+      1.028,
+      3.083,
+      5.139,
+      7.194,
+      9.25,
+      11.306,
+      13.361,
+      15.417,
+      17.472
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 15,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.028,
+      5.139,
+      9.25,
+      13.361,
+      17.472
+    ],
+    "checked": 27,
+    "passed": 27
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"MENÚS DESDE\" at 25 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "MENÚS DESDE",
+        "selector": "#tag19 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/vina2.html",
+        "bbox": {
+          "x": 193.47,
+          "y": 861.25,
+          "width": 182.15,
+          "height": 34
+        },
+        "time": 9.5,
+        "times": [
+          9.5,
+          10.625
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 5.875,
+        "elements": [
+          {
+            "selector": "#tag19 > text:nth-of-type(2)",
+            "text": "MENÚS DESDE",
+            "fontPx": 25,
+            "time": 9.5,
+            "seconds": 5.875
+          },
+          {
+            "selector": "#tag85 > text:nth-of-type(2)",
+            "text": "GALA HASTA",
+            "fontPx": 25,
+            "time": 10.625,
+            "seconds": 4.75
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 148
+  },
+  "audio": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_source_unreadable",
+        "severity": "error",
+        "message": "assets/voz.wav cannot be read as audio ([FFmpeg] ffprobe not found. Please install FFmpeg.), so the render's audio mix fails and the render stops.",
+        "selector": "#voz",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "timeRange": [
+          0,
+          18.5
+        ],
+        "fixHint": "Point src at a file with an audio track, or re-export this one."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

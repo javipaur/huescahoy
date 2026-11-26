@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #ecf3ef;
+      }
+      #root { position: absolute; inset: 0; background: #ecf3ef; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="44.52"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="vina1"
+        class="clip"
+        data-composition-id="vina1"
+        data-composition-src="compositions/vina1.html"
+        data-start="0"
+        data-duration="7.9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="vina2"
+        class="clip"
+        data-composition-id="vina2"
+        data-composition-src="compositions/vina2.html"
+        data-start="7.9"
+        data-duration="8.92"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="vina3"
+        class="clip"
+        data-composition-id="vina3"
+        data-composition-src="compositions/vina3.html"
+        data-start="16.82"
+        data-duration="23.9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="vina4"
+        class="clip"
+        data-composition-id="vina4"
+        data-composition-src="compositions/vina4.html"
+        data-start="40.72"
+        data-duration="3.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <audio
+        id="voz"
+        class="clip"
+        src="assets/voz.wav"
+        data-start="0"
+        data-duration="44.52"
+        data-volume="0.7"
+        data-track-index="9"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+﻿[
+    {
+        "index":  1,
+        "text":  "29 sitios. 38 platos. Tapas desde 2,70 euros.",
+        "file":  "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\assets\\tts\\voz-01.wav"
+    },
+    {
+        "index":  2,
+        "text":  "Coincide con la gala de la Guía Michelin: estrella LED en cada local. Menús desde 19 euros y de gala hasta 85.",
+        "file":  "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\assets\\tts\\voz-02.wav"
+    },
+    {
+        "index":  3,
+        "text":  "Cucurucho de foie en La Vermouterie. Gamba con bechamel en Café Bar Roma. Menú Autumnus en Mérida, 19 euros de lunes a viernes.",
+        "file":  "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\assets\\tts\\voz-03.wav"
+    },
+    {
+        "index":  4,
+        "text":  "Coca de longaniza en Café del Arte. Menú Gala Estrellas con bebida, 50 euros, en Martín Viejo. Menú Carmen de Lillas Pastia, 85 euros, sin bebida.",
+        "file":  "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\assets\\tts\\voz-04.wav"
+    },
+    {
+        "index":  5,
+        "text":  "Guarda esta guía y etiqueta con quién vas.",
+        "file":  "C:\\ProyectosGit\\huescahoy\\output\\comic-reel\\assets\\tts\\voz-05.wav"
+    }
+]

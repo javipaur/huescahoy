@@ -1,0 +1,46 @@
+{
+  "voz": "Microsoft Helena Desktop",
+  "rate": 0,
+  "volume": 85,
+  "cabecera": 0.4,
+  "hueco": 0.65,
+  "cola": 0.5,
+  "duracion": 44.517,
+  "lineas": [
+    {
+      "indice": 1,
+      "texto": "29 sitios. 38 platos. Tapas desde 2,70 euros.",
+      "start": 0.4,
+      "end": 7.577278911564626,
+      "duracion": 7.177278911564626
+    },
+    {
+      "indice": 2,
+      "texto": "Coincide con la gala de la Guía Michelin: estrella LED en cada local. Menús desde 19 euros y de gala hasta 85.",
+      "start": 8.227278911564627,
+      "end": 16.49829931972789,
+      "duracion": 8.271020408163265
+    },
+    {
+      "indice": 3,
+      "texto": "Cucurucho de foie en La Vermouterie. Gamba con bechamel en Café Bar Roma. Menú Autumnus en Mérida, 19 euros de lunes a viernes.",
+      "start": 17.14829931972789,
+      "end": 27.00907029478458,
+      "duracion": 9.86077097505669
+    },
+    {
+      "indice": 4,
+      "texto": "Coca de longaniza en Café del Arte. Menú Gala Estrellas con bebida, 50 euros, en Martín Viejo. Menú Carmen de Lillas Pastia, 85 euros, sin bebida.",
+      "start": 27.659070294784577,
+      "end": 40.39875283446712,
+      "duracion": 12.739682539682539
+    },
+    {
+      "indice": 5,
+      "texto": "Guarda esta guía y etiqueta con quién vas.",
+      "start": 41.048752834467116,
+      "end": 44.0172335600907,
+      "duracion": 2.9684807256235826
+    }
+  ]
+}
