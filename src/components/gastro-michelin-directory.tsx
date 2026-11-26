@@ -45,7 +45,7 @@ export function GastroMichelinDirectory({ locales }: { locales: LocalGastro[] })
               type="button"
               onClick={() => setFiltro(valor)}
               aria-pressed={filtro === valor}
-              className={`rounded-full border-2 border-ink px-3 py-1.5 text-xs font-bold transition ${
+              className={`min-h-11 rounded-full border-2 border-ink px-4 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
                 filtro === valor
                   ? "bg-ink text-white shadow-[3px_3px_0_#a7e8c4]"
                   : "bg-white text-ink hover:bg-sand"
@@ -70,6 +70,8 @@ export function GastroMichelinDirectory({ locales }: { locales: LocalGastro[] })
 
       <p aria-live="polite" className="mt-4 text-sm font-semibold text-choco-muted">
         {visibles.length} {visibles.length === 1 ? "local" : "locales"}
+        {filtro !== "todos" && ` · filtro: ${FILTROS.find((f) => f.valor === filtro)?.etiqueta}`}
+        {busqueda.trim() && ` · búsqueda: «${busqueda.trim()}»`}
       </p>
 
       {visibles.length === 0 ? (

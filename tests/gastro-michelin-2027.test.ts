@@ -3,6 +3,7 @@ import {
   LOCALIDADES_CARRUSEL,
   LLOCALES_2027,
   deduplicarLocales,
+  faqGuia,
   guionReelGastro,
   jsonLdGuia,
   paqueteInstagram,
@@ -57,6 +58,9 @@ describe("paqueteInstagram", () => {
   it("incluye carrusel guardable, historias y un copy propio", () => {
     const paquete = paqueteInstagram();
     expect(paquete.carrusel).toHaveLength(8);
+    expect(paquete.carrusel.every((slide) => slide.texto.trim().length > 0)).toBe(true);
+    expect(paquete.carrusel.map((slide) => slide.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(paquete.carrusel.find((slide) => slide.numero === 7)?.titulo).toBe("A confirmar");
     expect(paquete.historias).toHaveLength(3);
     expect(paquete.hashtags).toHaveLength(5);
     expect(paquete.copy).not.toContain("¡Huesca se llena de planazos gastronómicos!");
@@ -81,5 +85,17 @@ describe("jsonLdGuia", () => {
     expect(article.datePublished).toBe("2026-11-26");
     expect(article.dateModified).toBe("2026-11-26");
     expect(article["mainEntityOfPage"]).toMatch(/\/jornadas-gastronomicas-michelin-2027$/);
+    expect(article.image).toMatch(/\/og\/gastro-michelin-2027\.png$/);
+  });
+
+  it("publica en el JSON-LD exactamente la FAQ que se ve en la página", () => {
+    const faq = (jsonLdGuia()["@graph"] as Record<string, unknown>[]).find(
+      (nodo) => nodo["@type"] === "FAQPage"
+    )!;
+    const preguntas = (faq.mainEntity as { name: string; acceptedAnswer: { text: string } }[]).map(
+      (entrada) => ({ pregunta: entrada.name, respuesta: entrada.acceptedAnswer.text })
+    );
+    expect(preguntas).toEqual(faqGuia());
+    expect(preguntas.map((p) => p.pregunta)).toContain("¿La oferta es la misma todos los días?");
   });
 });

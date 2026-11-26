@@ -7,10 +7,9 @@ import { GastroMichelinScenes } from "@/components/gastro-michelin-scenes";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import {
-  FECHA_FIN,
-  FECHA_INICIO,
   FUENTES,
   LLOCALES_2027,
+  faqGuia,
   jsonLdGuia,
 } from "@/lib/gastro-michelin-2027";
 import { site } from "@/lib/site";
@@ -32,13 +31,20 @@ export const metadata: Metadata = {
     description:
       "Seis días de tapas y menús especiales en Huesca antes de la Gala MICHELIN 2027. Todos los locales, en una guía para guardar.",
     url: URL,
-    images: [{ url: "/opengraph-image" }],
+    images: [
+      {
+        url: "/og/gastro-michelin-2027.png",
+        width: 1200,
+        height: 630,
+        alt: "Huesca se viste de estrella: guía de las jornadas gastronómicas MICHELIN 2027",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Jornadas Gastronómicas Gala MICHELIN 2027 · Huesca",
     description: "Guía de los locales que participan del 26 de noviembre al 1 de diciembre.",
-    images: ["/opengraph-image"],
+    images: ["/og/gastro-michelin-2027.png"],
   },
 };
 
@@ -96,7 +102,7 @@ export default function JornadasGastronomicasPage() {
 
       <section className="mt-10 grid gap-4 sm:grid-cols-3" aria-label="La cifra de las jornadas">
         {[
-          { numero: "29", etiqueta: "establecimientos ya anunciados" },
+          { numero: "29", etiqueta: "establecimientos adheridos (según la Asociación)" },
           { numero: "6", etiqueta: "días de tapas y menús" },
           { numero: "1", etiqueta: "gala el 1 de diciembre" },
         ].map((dato) => (
@@ -168,44 +174,14 @@ export default function JornadasGastronomicasPage() {
           Preguntas frecuentes
         </h2>
         <div className="mt-5 divide-y divide-sand overflow-hidden rounded-2xl border border-sand bg-white">
-          <details className="group p-5">
-            <summary className="cursor-pointer font-display font-bold text-ink">
-              ¿Cuándo son las jornadas?
-            </summary>
-            <p className="mt-3 text-sm leading-relaxed text-choco-muted">
-              Del {FECHA_INICIO} al {FECHA_FIN} de 2026. La gala es el 1 de diciembre en el
-              Auditorio Carlos Saura del Palacio de Congresos de Huesca; antes se celebran
-              también actos paralelos para profesionales del sector.
-            </p>
-          </details>
-          <details className="group p-5">
-            <summary className="cursor-pointer font-display font-bold text-ink">
-              ¿Hace falta reservar?
-            </summary>
-            <p className="mt-3 text-sm leading-relaxed text-choco-muted">
-              Cada establecimiento gestiona sus reservas. Conviene escribirle antes, sobre todo
-              el fin de semana y el 1 de diciembre.
-            </p>
-          </details>
-          <details className="group p-5">
-            <summary className="cursor-pointer font-display font-bold text-ink">
-              ¿Hay opciones sin gluten?
-            </summary>
-            <p className="mt-3 text-sm leading-relaxed text-choco-muted">
-              No hay una relación oficial publicada. Pregúntalo al local: en el carrusel original
-              también lo preguntaban antes de reservar.
-            </p>
-          </details>
-          <details className="group p-5">
-            <summary className="cursor-pointer font-display font-bold text-ink">
-              ¿La oferta es la misma todos los días?
-            </summary>
-            <p className="mt-3 text-sm leading-relaxed text-choco-muted">
-              No necesariamente. Algunos locales cambian carta según el día o el turno y la
-              Asociación de Hostelería espera ampliar el número de propuestas. Consulta siempre
-              el perfil del establecimiento antes de salir.
-            </p>
-          </details>
+          {faqGuia().map(({ pregunta, respuesta }) => (
+            <details key={pregunta} className="group p-5">
+              <summary className="cursor-pointer font-display font-bold text-ink">
+                {pregunta}
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-choco-muted">{respuesta}</p>
+            </details>
+          ))}
         </div>
       </section>
 

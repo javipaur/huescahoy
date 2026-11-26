@@ -25,6 +25,12 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
 async function run() {
   const client = await pool.connect();
   try {
+    // El seed base no crea «gastronomía»; la categoría tiene que existir antes del evento.
+    await client.query(
+      `INSERT INTO categories (slug, name, icon, color, sort_order)
+       VALUES ('gastronomia', 'Gastronomía', 'utensils', '#e6785a', 10)
+       ON CONFLICT (slug) DO NOTHING`
+    );
     const res = await client.query(
       `INSERT INTO events
          (slug, title, category_id, start_date, end_date, location, price, description,

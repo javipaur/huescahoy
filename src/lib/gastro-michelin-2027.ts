@@ -158,7 +158,7 @@ export function guionReelGastro(): GuionGastro {
     cuerpo: [
       "La Gala de la Guía MICHELIN España 2027 es el 1 de diciembre en el Auditorio Carlos Saura.",
       "Y la ciudad se adelanta: bares y restaurantes sacan tapas y menús especiales.",
-      "La Asociación de Hostelería ya cuenta 29 establecimientos y espera medio centenar de propuestas.",
+      "La Asociación de Hostelería ya cuenta con 29 establecimientos y espera medio centenar de propuestas.",
     ],
     remate: "Guarda la guía, elige mesa y etiqueta a quien vendría contigo.",
     subtitulos: [
@@ -226,18 +226,22 @@ export type HistoriaInstagram = {
 };
 
 export function paqueteInstagram() {
-  const confirmados = LLOCALES_2027.filter((local) => local.estado !== "a-confirmar");
+  // «anunciado» no implica confirmado por el local: el carrusel solo lo menciona.
+  const anunciados = LLOCALES_2027.filter((local) => local.estado !== "a-confirmar");
+  const pendientes = LLOCALES_2027.filter((local) => local.estado === "a-confirmar");
+  const totalGrupos = Math.ceil(anunciados.length / 4);
   const grupos: SlideCarrusel[] = [];
-  for (let i = 0; i < 6; i++) {
-    const parte = confirmados.slice(i * 4, i * 4 + 4);
+  for (let i = 0; i < totalGrupos; i++) {
+    const parte = anunciados.slice(i * 4, i * 4 + 4);
     grupos.push({
       numero: i + 2,
-      titulo: i === 0 ? "Los que ya han dicho «sí»" : `Más mesas (${i + 1})`,
+      titulo: i === 0 ? "En el carrusel" : `Más mesas (${i + 1})`,
       texto: parte.map((local) => local.nombre).join("\n"),
       pie: "Plato, precio y horario en cada perfil",
     });
   }
 
+  const cierre = 2 + totalGrupos;
   return {
     carrusel: [
       {
@@ -248,7 +252,13 @@ export function paqueteInstagram() {
       },
       ...grupos,
       {
-        numero: 8,
+        numero: cierre,
+        titulo: "A confirmar",
+        texto: pendientes.map((local) => local.nombre).join("\n"),
+        pie: "Comprueba con cada local antes de ir",
+      },
+      {
+        numero: cierre + 1,
         titulo: "Elige mesa",
         texto: "Gala MICHELIN 2027 · 1 diciembre\nAuditorio Carlos Saura",
         pie: "Guarda, comparte y etiqueta a tu plan",
@@ -273,7 +283,7 @@ export function paqueteInstagram() {
       },
     ] satisfies HistoriaInstagram[],
     copy:
-      "Del 26 de noviembre al 1 de diciembre Huesca celebra la Gala MICHELIN 2027 con jornadas gastronómicas en bares y restaurantes de la ciudad. La Asociación de Hostelería ya cuenta 29 establecimientos adheridos. Guarda esta guía para elegir mesa: platos, precios y horarios los publica cada local.",
+      "Del 26 de noviembre al 1 de diciembre Huesca celebra la Gala MICHELIN 2027 con jornadas gastronómicas en bares y restaurantes de la ciudad. La Asociación de Hostelería ya cuenta con 29 establecimientos adheridos. Guarda esta guía para elegir mesa: platos, precios y horarios los publica cada local.",
     hashtags: ["#Huesca", "#GalaMichelin2027", "#JornadasGastronomicas", "#PlanesHuesca", "#Somontano"],
     enlaceBio: `/${SLUG_GUIA}`,
     credito:
@@ -281,9 +291,36 @@ export function paqueteInstagram() {
   };
 }
 
+export type PreguntaFrecuente = { pregunta: string; respuesta: string };
+
+/** Única fuente de la FAQ: la page visible y el JSON-LD salen del mismo sitio. */
+export function faqGuia(): PreguntaFrecuente[] {
+  return [
+    {
+      pregunta: "¿Cuándo son las jornadas?",
+      respuesta:
+        "Del 26 de noviembre al 1 de diciembre de 2026. La gala es el 1 de diciembre en el Auditorio Carlos Saura del Palacio de Congresos de Huesca; antes se celebran también actos paralelos para profesionales del sector.",
+    },
+    {
+      pregunta: "¿Hace falta reservar?",
+      respuesta:
+        "Cada establecimiento gestiona sus reservas. Conviene escribirle antes, sobre todo el fin de semana y el 1 de diciembre.",
+    },
+    {
+      pregunta: "¿Hay opciones sin gluten?",
+      respuesta:
+        "No hay una relación oficial publicada. Pregúntalo al local: en el carrusel original también lo preguntaban antes de reservar.",
+    },
+    {
+      pregunta: "¿La oferta es la misma todos los días?",
+      respuesta:
+        "No necesariamente. Algunos locales cambian carta según el día o el turno y la Asociación de Hostelería espera ampliar el número de propuestas. Consulta siempre el perfil del establecimiento antes de salir.",
+    },
+  ];
+}
+
 export function jsonLdGuia(): Record<string, unknown> {
   const url = `${site.url}/${SLUG_GUIA}`;
-  const guion = guionReelGastro();
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -292,7 +329,7 @@ export function jsonLdGuia(): Record<string, unknown> {
         headline: "Jornadas Gastronómicas de la Gala MICHELIN 2027 en Huesca",
         description:
           "Guía de los bares y restaurantes que participan en las jornadas gastronómicas del 26 de noviembre al 1 de diciembre en Huesca.",
-        image: `${site.url}/api/reels/gastro-michelin-2027`,
+        image: `${site.url}/og/gastro-michelin-2027.png`,
         datePublished: FECHA_INICIO,
         dateModified: FECHA_INICIO,
         author: { "@type": "Organization", name: site.name, url: site.url },
@@ -302,40 +339,11 @@ export function jsonLdGuia(): Record<string, unknown> {
       },
       {
         "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "¿Cuándo son las jornadas gastronómicas?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Del 26 de noviembre al 1 de diciembre de 2026, en Huesca. La Gala de la Guía MICHELIN España 2027 es el 1 de diciembre en el Auditorio Carlos Saura.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "¿Hace falta reservar?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Cada establecimiento gestiona sus reservas. Conviene llamar o escribirle antes, sobre todo los días 27, 28 y 1 de diciembre; el menú y el horario los publica cada local en su perfil.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "¿Hay opciones sin gluten?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "No hay una lista oficial de opciones sin gluten publicada con esta guía. Pregúntalo directamente al local antes de reservar; en el carrusel original también lo preguntaban.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "¿Cuántos establecimientos participan?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: guion.cuerpo[2],
-            },
-          },
-        ],
+        mainEntity: faqGuia().map(({ pregunta, respuesta }) => ({
+          "@type": "Question",
+          name: pregunta,
+          acceptedAnswer: { "@type": "Answer", text: respuesta },
+        })),
       },
     ],
   };
