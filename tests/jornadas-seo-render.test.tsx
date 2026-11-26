@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
+import robots from "@/app/robots";
+import { GET as videoSitemap } from "@/app/video-sitemap.xml/route";
 import { JornadasGastronomicasSection } from "@/components/jornadas-gastronomicas-section";
 import { site } from "@/lib/site";
 
@@ -24,5 +26,19 @@ describe("bloque de jornadas en /planes", () => {
 
   it("enlaza con la guía completa", () => {
     expect(html).toContain('href="/jornadas-gastronomicas-michelin-2027"');
+  });
+});
+
+describe("sitemap de vídeo", () => {
+  it("describe el reel y lo declara en robots.txt", async () => {
+    const respuesta = await videoSitemap();
+    const cuerpo = await respuesta.text();
+
+    expect(respuesta.headers.get("content-type")).toContain("application/xml");
+    expect(cuerpo).toContain('<video:content_loc>');
+    expect(cuerpo).toContain(`${site.url}/reels/gastro-michelin-2027.mp4`);
+    expect(cuerpo).toContain(`${site.url}/reels/gastro-michelin-2027-portada.jpg`);
+    expect(cuerpo).toContain("<video:duration>19</video:duration>");
+    expect(robots().sitemap).toContain(`${site.url}/video-sitemap.xml`);
   });
 });
