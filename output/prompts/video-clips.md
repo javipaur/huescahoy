@@ -2,13 +2,13 @@
 
 ## Cómo se generó el vídeo entregado
 
-**No se usó IA de vídeo: no había credenciales disponibles.** El reel se montó con fotogramas HTML/CSS/SVG renderizados con Playwright/Chromium desde `data/jornadas.json`, voz en español sintetizada con `Microsoft Helena Desktop` y un pulse rítmico **original** creado con ffmpeg (`sine`/`aecho`, sin pistas de terceros). La composición se hizo con `zoompan`, `xfade` y overlays a 1080 × 1920, 30 fps y unos 18 s. La música definitiva se elige manualmente en la app.
+**No se usó IA de vídeo: no había credenciales disponibles.** El reel se montó con fotogramas HTML/CSS/SVG renderizados con Playwright/Chromium desde `data/jornadas.json`, voz en español sintetizada con `Microsoft Helena Desktop` y un pulse rítmico **original** creado con ffmpeg (`sine`/`aecho`, sin pistas de terceros). La composición se hizo con `zoompan`, `xfade` y overlays a 1080 × 1920, 30 fps y 18,5 s. La locución se mide de los WAV y se encadena con 0,55 s de silencio entre líneas (rate 2 de Helena) para que ninguna voz se pise. La música definitiva se elige manualmente en la app.
 
 Estos prompts describen los mismos clips para quien quiera regenerarlos con una herramienta de vídeo. Mantén los subtítulos y los datos como capas externas tomadas de `output/reel/guion.md`; no pidas a la IA que escriba texto en la imagen.
 
 ## Reglas comunes (todos los clips)
 
-- Vertical 9:16, 1080 × 1920 px, 30 fps. Duración total 15–20 s (el montaje actual es de 18 s).
+- Vertical 9:16, 1080 × 1920 px, 30 fps. Duración total 15–20 s (el montaje actual es de 18,5 s, calculado a partir de la locución).
 - Movimiento lento y continuo: paneo suave o zoom muy leve; cortes secos al ritmo y transiciones `xfade` cortas. Nada de flashes ni vibración.
 - Paleta exacta sin burdeos: `#12281b`, `#16a34a`, `#128341`, `#a7e8c4`, `#ecf3ef`, `#ffffff`, `#5d7266`. Grano sutil, cuadrícula fina y estrella genérica de cinco puntas; nunca el logotipo de Michelin ni el cartel oficial.
 - Sin texto incrustado en los fotogramas: los subtítulos se superponen después en la zona segura, con tipografía grande y contraste AA.
@@ -46,4 +46,4 @@ Estos prompts describen los mismos clips para quien quiera regenerarlos con una 
 
 ## Verificación tras una regeneración
 
-Ejecuta `npm run jornadas:render` y comprueba el resultado con `node scripts/check-reel.mjs` (debe dar 1080 × 1920, 30 fps y 15–20 s). Revisa después en el móvil que los subtítulos no queden bajo la interfaz de la app y que el contraste siga siendo legible.
+Ejecuta `npm run jornadas:render` y comprueba el resultado con `node scripts/check-reel.mjs` (debe dar 1080 × 1920, 30 fps y 15–20 s). Escucha la voz: entre las tres líneas debe haber silencio (0,55 s) y ninguna puede solaparse. Revisa después en el móvil que los subtítulos no queden bajo la interfaz de la app y que el contraste siga siendo legible.

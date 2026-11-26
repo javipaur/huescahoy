@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 /**
- * Render del reel vertical (1080×1920, 30 fps, 18 s) de las Jornadas
+ * Render del reel vertical (1080×1920, 30 fps, 15–20 s) de las Jornadas
  * Gastronómicas de Huesca. Fuentes 100 % locales, paleta cerrada del spec,
  * voz SAPI Helena y pulso original sintetizado con ffmpeg. Sin red, sin
  * música de terceros y sin publicación automática.
+ *
+ * La duración y los retardos de la locución se calculan midiendo los WAV
+ * generados: las tres líneas van encadenadas con silencio entre ellas para
+ * que ninguna voz se pise con la siguiente.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -25,10 +29,17 @@ const ESCENAS = join(SALIDA, "escenas");
 const TTS = join(SALIDA, ".tts");
 const DATOS = JSON.parse(readFileSync(join(RAIZ, "data", "jornadas.json"), "utf8"));
 
-const DURACION = 18;
+/** Velocidad de Helena: a rate 0 las tres líneas suman >20 s y no caben con pausas. */
+const RATE = 2;
+/** Silencio antes de la primera voz, entre líneas y después de la última. */
+const CABECERA = 0.35;
+const HUECO = 0.55;
+const COLA = 0.45;
 const TRANSICION = 0.4;
 const HITOS = [2, 5, 8, 11, 14];
 const NBSP = "\u00a0";
+
+const segundos = (n) => n.toFixed(2).replace(".", ",");
 
 /** El signo € nunca se separa del número: U+00A0 en el render. */
 function euro(texto) {
@@ -266,7 +277,7 @@ function sintetizarVoz() {
     "-VoiceName",
     "Microsoft Helena Desktop",
     "-Rate",
-    "0",
+    String(RATE),
   ];
   const resultado = spawnSync("powershell.exe", args, {
     encoding: "utf8",
@@ -282,20 +293,76 @@ function sintetizarVoz() {
   return { lineas, wavs };
 }
 
-function escribirGuion(lineasVoz) {
+/** Duración exacta de un WAV PCM leyendo sus chunks RIFF, sin depender de ffprobe. */
+function duracionWav(ruta) {
+  const bytes = readFileSync(ruta);
+  if (bytes.toString("ascii", 0, 4) !== "RIFF" || bytes.toString("ascii", 8, 12) !== "WAVE") {
+    throw new Error(`WAV no válido: ${ruta}`);
+  }
+  let formato = null;
+  let datos = 0;
+  for (let pos = 12; pos + 8 <= bytes.length; ) {
+    const id = bytes.toString("ascii", pos, pos + 4);
+    const tamano = bytes.readUInt32LE(pos + 4);
+    const inicio = pos + 8;
+    if (id === "fmt " && tamano >= 16) {
+      formato = {
+        canales: bytes.readUInt16LE(inicio + 2),
+        frecuencia: bytes.readUInt32LE(inicio + 4),
+        bits: bytes.readUInt16LE(inicio + 14),
+      };
+    } else if (id === "data") {
+      datos = tamano;
+    }
+    pos = inicio + tamano + (tamano % 2);
+  }
+  if (!formato || !datos) throw new Error(`WAV sin fmt/data: ${ruta}`);
+  const porSegundo = formato.frecuencia * formato.canales * (formato.bits / 8);
+  if (!Number.isFinite(porSegundo) || porSegundo <= 0) {
+    throw new Error(`Formato de WAV no soportado: ${ruta}`);
+  }
+  return datos / porSegundo;
+}
+
+/**
+ * Coloca cada locución justo cuando termina la anterior más HUECO de silencio.
+ * La duración del vídeo se deriva de ahí: con retardos fijos, la voz real
+ * (mucho más larga que el hueco asignado) se solapaba con la siguiente.
+ */
+function lineaTiempo(wavs) {
+  const duraciones = wavs.map(duracionWav);
+  const offsets = [];
+  let t = CABECERA;
+  for (const duracion of duraciones) {
+    offsets.push(t);
+    t += duracion + HUECO;
+  }
+  const duracion = Math.ceil((t - HUECO + COLA) * 2) / 2;
+  if (duracion < 15 || duracion > 20) {
+    throw new Error(
+      `La locución ocupa ${segundos(duracion)} s; el reel debe quedar entre 15 y 20 s (rate ${RATE})`,
+    );
+  }
+  return { offsets, duraciones, duracion };
+}
+
+function escribirGuion(lineasVoz, offsets, duraciones, duracion) {
   const pasos = DATOS.reel.pasos;
+  if (pasos.length !== lineasVoz.length || offsets.length !== lineasVoz.length) {
+    throw new Error("El número de pasos del brief no coincide con las líneas de voz");
+  }
   const filas = pasos
     .map(
       (paso, i) =>
-        `| ${paso.momento} | ${paso.texto} | ${lineasVoz[i]} |`,
+        `| ${segundos(offsets[i])}–${segundos(offsets[i] + duraciones[i])} s | ${paso.texto} | ${lineasVoz[i]} |`,
     )
     .join("\n");
   const texto = `# Guion del reel — Jornadas Gastronómicas de Huesca (2026)
 
-Vertical 1080×1920 · 30 fps · 18 s · voz Microsoft Helena Desktop (SAPI 5) ·
+Vertical 1080×1920 · 30 fps · ${segundos(duracion)} s · voz Microsoft Helena Desktop (SAPI 5, rate ${RATE}) ·
 pulso rítmico original sintetizado con ffmpeg (\`sine\` + \`aecho\`), sin pistas de terceros.
 
-| Tiempo | Subtítulo (literal del brief) | Locución (Helena) |
+| Tiempo real de locución | Subtítulo (literal del brief) | Locución (Helena) |
 |---|---|---|
 ${filas}
 
@@ -304,6 +371,11 @@ Cifras: ${DATOS.meta.locales} sitios · ${DATOS.meta.propuestas} platos · ${DAT
 Tapas desde ${tapaMin} · menús desde ${menuMin} · gala hasta ${galaMax}.
 
 Notas de render:
+- La locución se mide de los WAV generados y se encadena con ${segundos(HUECO)} s de silencio
+  entre líneas (${segundos(CABECERA)} s de entrada y ${segundos(COLA)} s de salida).
+  Antes los retardos eran fijos (0/2/14 s) y la primera línea se solapaba con la segunda.
+- Los momentos originales del brief (0–2, 2–14 y 14–18 s) siguen en \`data/jornadas.json\`;
+  la tabla de arriba muestra el tiempo real de audio, no el del guion editorial.
 - Los subtítulos se hornean como overlays de texto en seis escenas PNG generadas desde HTML
   con las fuentes locales DM Serif Display / DM Sans y la paleta exacta del spec.
 - \`€\` pegado mediante U+00A0 en el render; este guion conserva el literal del JSON.
@@ -325,8 +397,12 @@ async function main() {
   console.log(`escenas: ${escenaPaths.length} PNG ${TAMANO_REEL.width}×${TAMANO_REEL.height}`);
 
   const { lineas, wavs } = sintetizarVoz();
-  console.log(`voz: Microsoft Helena Desktop (${wavs.length} fragmentos)`);
-  escribirGuion(lineas);
+  const { offsets, duraciones, duracion } = lineaTiempo(wavs);
+  console.log(`voz: Microsoft Helena Desktop (${wavs.length} fragmentos, rate ${RATE})`);
+  console.log(
+    `locución: ${offsets.map((o, i) => `${segundos(o)}–${segundos(o + duraciones[i])} s`).join(" · ")} · total ${segundos(duracion)} s`,
+  );
+  escribirGuion(lineas, offsets, duraciones, duracion);
 
   const ffmpeg = localizarFfmpeg();
   const args = ["-hide_banner", "-loglevel", "error", "-y"];
@@ -334,15 +410,15 @@ async function main() {
   const longitudes = [
     HITOS[0] + TRANSICION / 2,
     ...HITOS.slice(0, -1).map((hito, i) => HITOS[i + 1] - hito + TRANSICION),
-    DURACION - HITOS[HITOS.length - 1] + TRANSICION / 2,
+    duracion - HITOS[HITOS.length - 1] + TRANSICION / 2,
   ];
   for (let i = 0; i < escenaPaths.length; i++) {
     args.push("-loop", "1", "-framerate", "30", "-t", String(longitudes[i]), "-i", escenaPaths[i]);
   }
   for (const wav of wavs) args.push("-i", wav);
   args.push(
-    "-f", "lavfi", "-t", String(DURACION), "-i", "sine=frequency=110:sample_rate=44100",
-    "-f", "lavfi", "-t", String(DURACION), "-i", "sine=frequency=220:sample_rate=44100",
+    "-f", "lavfi", "-t", String(duracion), "-i", "sine=frequency=110:sample_rate=44100",
+    "-f", "lavfi", "-t", String(duracion), "-i", "sine=frequency=220:sample_rate=44100",
   );
 
   const filtros = longitudes.map((_, i) => {
@@ -350,22 +426,22 @@ async function main() {
     return `[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,zoompan=z='min(1+0.0008*on,1.07)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,trim=end_frame=${cuadros},setsar=1,format=yuv420p[v${i}]`;
   });
   let anterior = "v0";
-  const offsets = HITOS.map((hito) => hito - TRANSICION / 2);
-  offsets.forEach((offset, i) => {
-    const salida = i === offsets.length - 1 ? "video" : `x${i + 1}`;
+  const puntosVideo = HITOS.map((hito) => hito - TRANSICION / 2);
+  puntosVideo.forEach((offset, i) => {
+    const salida = i === puntosVideo.length - 1 ? "video" : `x${i + 1}`;
     filtros.push(
       `[${anterior}][v${i + 1}]xfade=transition=fade:duration=${TRANSICION}:offset=${offset}[${salida}]`,
     );
     anterior = salida;
   });
   filtros.push(
-    "[6:a]aresample=44100,aformat=channel_layouts=mono[a0]",
-    "[7:a]aresample=44100,aformat=channel_layouts=mono,adelay=2000[a1]",
-    "[8:a]aresample=44100,aformat=channel_layouts=mono,adelay=14000[a2]",
+    `[6:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(offsets[0] * 1000)}[a0]`,
+    `[7:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(offsets[1] * 1000)}[a1]`,
+    `[8:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(offsets[2] * 1000)}[a2]`,
     "[9:a]volume=0.09[t1]",
     "[10:a]volume=0.035[t2]",
     "[t1][t2]amix=inputs=2:duration=longest:normalize=0,aecho=0.8:0.85:120|240|360:0.35|0.22|0.12,tremolo=f=2.4:d=0.8,lowpass=f=900,volume=0.55[pulse]",
-    "[a0][a1][a2][pulse]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.94,apad,atrim=duration=18,aformat=sample_rates=44100:channel_layouts=stereo[audio]",
+    `[a0][a1][a2][pulse]amix=inputs=4:duration=longest:normalize=0,alimiter=limit=0.94,apad,atrim=duration=${duracion},aformat=sample_rates=44100:channel_layouts=stereo[audio]`,
   );
 
   args.push(
@@ -380,7 +456,7 @@ async function main() {
     "-r", "30",
     "-c:a", "aac",
     "-b:a", "128k",
-    "-t", String(DURACION),
+    "-t", String(duracion),
     "-movflags", "+faststart",
     join(SALIDA, "reel.mp4"),
   );
@@ -392,10 +468,10 @@ async function main() {
   vozArgs.push(
     "-filter_complex",
     [
-      "[0:a]aresample=22050,aformat=channel_layouts=mono[a0]",
-      "[1:a]aresample=22050,aformat=channel_layouts=mono,adelay=2000[a1]",
-      "[2:a]aresample=22050,aformat=channel_layouts=mono,adelay=14000[a2]",
-      "[a0][a1][a2]amix=inputs=3:duration=longest:normalize=0,apad,atrim=duration=18[a]",
+      `[0:a]aresample=22050,aformat=channel_layouts=mono,adelay=${Math.round(offsets[0] * 1000)}[a0]`,
+      `[1:a]aresample=22050,aformat=channel_layouts=mono,adelay=${Math.round(offsets[1] * 1000)}[a1]`,
+      `[2:a]aresample=22050,aformat=channel_layouts=mono,adelay=${Math.round(offsets[2] * 1000)}[a2]`,
+      `[a0][a1][a2]amix=inputs=3:duration=longest:normalize=0,apad,atrim=duration=${duracion}[a]`,
     ].join(";"),
     "-map", "[a]",
     "-c:a", "pcm_s16le",
