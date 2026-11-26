@@ -12,6 +12,8 @@
     "db:plans": "node scripts/seed-plans.mjs",
     "db:jornadas": "node scripts/seed-jornadas-michelin.mjs",
     "db:geocode": "node scripts/geocode-events.mjs",
+    "jornadas:render": "node scripts/render-carrusel.mjs && node scripts/render-extras.mjs && node scripts/render-reel.mjs",
+    "jornadas:qa": "node scripts/qa-jornadas.mjs",
     "test": "vitest run"
   },
   "engines": {
@@ -44,6 +46,7 @@
     "@types/web-push": "^3.6.4",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
+    "playwright": "^1.65.1",
     "sharp": "^0.35.3",
     "tailwindcss": "^4",
     "typescript": "^5",
