@@ -80,7 +80,7 @@ Expected: PASS con todas las aserciones.
 
 **Files:**
 - Create: `scripts/jornadas-render-lib.mjs`
-- Create: `output/assets/fonts/DM-Serif-Display-Regular.woff2`, `output/assets/fonts/DM-Sans-Regular.woff2`, `output/assets/fonts/DM-Sans-Medium.woff2`, `output/assets/fonts/DM-Sans-SemiBold.woff2`, `output/assets/fonts/DM-Sans-Bold.woff2`
+- Create: `output/assets/fonts/DM-Serif-Display-Regular.woff2`, `output/assets/fonts/DM-Sans-Variable.woff2` (Google sirve DM Sans como variable: un solo archivo cubre 400–700)
 - Create: `scripts/check-render-lib.mjs`
 - Modify: `package.json` (añade `jornadas:render`, `jornadas:qa`)
 
@@ -90,7 +90,7 @@ Expected: PASS con todas las aserciones.
 
 - [ ] **Step 1: Write the failing check**
 
-Crea `scripts/check-render-lib.mjs`: importa la librería, comprueba que los cinco WOFF2 existen y tienen > 10 KB, que `cssBase()` no incluye `fonts.googleapis`, que `escapeHtml('<b>&')` devuelve `&lt;b&gt;&amp;`, y que `precioDe({ precio: '5 €' }, { nombre: 'x' }) === '5 €'`.
+Crea `scripts/check-render-lib.mjs`: importa la librería, comprueba que los dos WOFF2 existen y tienen > 10 KB, que `cssBase()` no incluye `fonts.googleapis`, que `escapeHtml('<b>&')` devuelve `&lt;b&gt;&amp;`, y que `precioDe({ precio: '5 €' }, { nombre: 'x' }) === '5 €'`.
 
 - [ ] **Step 2: Run check to verify it fails**
 
@@ -99,7 +99,7 @@ Expected: FAIL por módulo inexistente.
 
 - [ ] **Step 3: Download fonts and implement the library**
 
-Descarga los WOFF2 del subset latin desde Google Fonts con `curl.exe` y guárdalos en `output/assets/fonts/`. Instala Playwright y Chromium como dependencias de desarrollo (`npm i -D playwright` y `npx playwright install chromium`). Implementa la librería con CSS embebido: `@font-face` local, tokens de color, grano SVG en data-URI, cuadrícula fina, estrella genérica y reglas tipográficas de 28 px mínimo. `htmlAPng` usa `deviceScaleFactor: 1` para clavar el tamaño exacto.
+Descarga los dos WOFF2 del subset latin desde Google Fonts con `curl.exe` y guárdalos en `output/assets/fonts/`: DM Sans variable (`rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2`) con `font-weight: 400 700` y DM Serif Display (`-nFnOHM81r4j6k0gjAW3mujVU2B2G_Bx0g.woff2`). Instala Playwright y Chromium como dependencias de desarrollo (`npm i -D playwright` y `npx playwright install chromium`). Implementa la librería con CSS embebido: `@font-face` local, tokens de color, grano SVG en data-URI, cuadrícula fina, estrella genérica y reglas tipográficas de 28 px mínimo. `htmlAPng` usa `deviceScaleFactor: 1` para clavar el tamaño exacto.
 
 - [ ] **Step 4: Run check to verify it passes**
 
