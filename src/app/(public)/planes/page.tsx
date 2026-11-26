@@ -5,6 +5,7 @@ import { ArrowRight, CalendarDays, Clock, Compass, Sparkles } from "lucide-react
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getPlans } from "@/lib/db";
 import { site } from "@/lib/site";
+import { JornadasGastronomicasSection } from "@/components/jornadas-gastronomicas-section";
 
 export const metadata: Metadata = {
   title: "Planes y guías para disfrutar de Huesca",
@@ -75,29 +76,7 @@ export default async function PlanesPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <Link
-          href="/jornadas-gastronomicas-michelin-2027"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-ink bg-[#f7f3e8] p-5 text-ink shadow-[5px_5px_0_#12281b] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[3px_3px_0_#12281b]"
-        >
-          <span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f2c14e] px-2 py-0.5 text-[11px] font-black uppercase tracking-wide">
-              <Sparkles className="h-3 w-3" />
-              Ahora en Huesca
-            </span>
-            <span className="mt-2 block font-display text-lg font-extrabold sm:text-xl">
-              Jornadas gastronómicas de la Gala MICHELIN 2027
-            </span>
-            <span className="mt-1 block text-sm text-choco-muted">
-              26 nov — 1 dic · guía de locales para elegir mesa
-            </span>
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-black text-brand-dark">
-            Ver la guía
-            <ArrowRight className="h-4 w-4" />
-          </span>
-        </Link>
-      </div>
+      <JornadasGastronomicasSection />
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         {plans.length === 0 && (

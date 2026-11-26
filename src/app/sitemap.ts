@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCategoriesAdmin, getEvents, getPlans, getRestaurants, getRoutes, todayStr } from "@/lib/db";
+import { SLUG_GUIA } from "@/lib/gastro-michelin-2027";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -74,6 +75,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.6,
+    },
+    {
+      url: `${site.url}/${SLUG_GUIA}`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
     },
     {
       url: `${site.url}/buscar`,
