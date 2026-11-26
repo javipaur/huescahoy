@@ -10,6 +10,7 @@
     "icons": "node scripts/gen-icons.mjs",
     "db:migrate": "node scripts/migrate-from-sqlite.mjs",
     "db:plans": "node scripts/seed-plans.mjs",
+    "db:jornadas": "node scripts/seed-jornadas-michelin.mjs",
     "db:geocode": "node scripts/geocode-events.mjs",
     "test": "vitest run"
   },
