@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head><base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>Cuenta atrás — historia 01/03</title>
+<style>
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DM-Sans-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("assets/fonts/DM-Serif-Display-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+:root {
+  --color-ink: #12281b;
+  --color-green: #16a34a;
+  --color-green-deep: #128341;
+  --color-gold: #a7e8c4;
+  --color-pale: #ecf3ef;
+  --color-white: #ffffff;
+  --color-muted: #5d7266;
+  --color-grid: rgba(18, 40, 27, 0.06);
+  --fuente-cuerpo: "DM Sans", Arial, sans-serif;
+  --fuente-titulo: "DM Serif Display", Georgia, serif;
+  --min-texto: 28px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: 32px;
+  line-height: 1.32;
+  color: var(--color-ink);
+  background: var(--color-pale);
+  -webkit-font-smoothing: antialiased;
+}
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding: 72px;
+  overflow: hidden;
+  background-color: var(--color-pale);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 72px 72px, 72px 72px, 180px 180px;
+  display: flex;
+  flex-direction: column;
+}
+.slide--dark {
+  color: var(--color-white);
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(rgba(167, 232, 196, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 232, 196, 0.08) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E");
+}
+.slide--green {
+  color: var(--color-white);
+  background-color: var(--color-green-deep);
+}
+h1, h2, h3, .display {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  margin: 0;
+}
+h1, .display { font-size: 104px; line-height: 1.03; }
+h2 { font-size: 68px; line-height: 1.08; }
+h3 { font-size: 44px; line-height: 1.14; }
+p, li, .cuerpo { font-size: 32px; margin: 0; }
+.small, .direccion, .credito { font-size: 28px; }
+.direccion { color: var(--color-muted); }
+.slide--dark .direccion,
+.slide--green .direccion { color: var(--color-gold); }
+.eyebrow {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-green-deep);
+}
+.slide--dark .eyebrow,
+.slide--green .eyebrow { color: var(--color-gold); }
+.precio {
+  font-size: 34px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-green-deep);
+}
+.slide--dark .precio,
+.slide--green .precio { color: var(--color-gold); }
+.estrella { display: inline-block; vertical-align: middle; flex: none; }
+.fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.linea-puntos {
+  flex: 1 1 auto;
+  border-bottom: 2px dotted currentColor;
+  opacity: 0.35;
+}
+
+.slide--historia { padding: 200px 88px 240px; }
+.historia-contenido {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.historia-cabecera {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.historia-cabecera .etiqueta {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.slide--dark .historia-cabecera .etiqueta,
+.slide--green .historia-cabecera .etiqueta { color: var(--color-gold); }
+.historia-cuerpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  padding: 32px 0;
+}
+.historia-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 112px;
+  line-height: 1.02;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.historia-fecha {
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-gold);
+}
+.historia-fecha-literal { font-size: 34px; line-height: 1.25; }
+.historia-cifras { font-size: 38px; font-weight: 700; line-height: 1.2; }
+.historia-nota { font-size: 28px; line-height: 1.28; }
+.historia-clara .historia-fecha { color: var(--color-green-deep); }
+.precio-grande {
+  font-family: var(--fuente-titulo);
+  font-size: 118px;
+  line-height: 1;
+  color: var(--color-green-deep);
+  white-space: nowrap;
+}
+.sello {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-size: 28px;
+  font-weight: 700;
+}
+.cta {
+  font-family: var(--fuente-titulo);
+  font-size: 104px;
+  line-height: 1.04;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tarjetas-tapas { display: flex; flex-direction: column; gap: 16px; }
+.tapa {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  border-left: 6px solid var(--color-green);
+  background: rgba(255, 255, 255, 0.75);
+}
+.tapa .local-nombre { font-size: 32px; font-weight: 700; line-height: 1.12; }
+.tapa .direccion { font-size: 28px; line-height: 1.12; }
+.tapa .propuesta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 28px;
+  line-height: 1.18;
+}
+.tapa .propuesta .nombre { min-width: 0; overflow-wrap: anywhere; }
+.tapa .precio { font-size: 30px; }
+.historia-pie {
+  flex: none;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 20px;
+  padding-top: 22px;
+  border-top: 2px solid rgba(93, 114, 102, 0.3);
+  font-size: 28px;
+}
+.slide--dark .historia-pie,
+.slide--green .historia-pie { border-top-color: rgba(167, 232, 196, 0.35); }
+.historia-pie .marca,
+.historia-pie .paginacion { font-weight: 700; }
+.slide--dark .historia-pie,
+.slide--green .historia-pie { color: var(--color-gold); }
+.historia-pie .credito {
+  grid-column: 1 / -1;
+  font-size: 28px;
+  line-height: 1.26;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<div class="slide slide--historia slide--dark" style="background-color: #12281b">
+<div class="historia-contenido">
+<header class="historia-cabecera">
+<span class="estrellas"><svg class="estrella" xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="estrella"><path fill="#a7e8c4" d="M12 1.6l2.94 6.6 7.16.62-5.42 4.76 1.62 7.02L12 16.9l-6.3 3.7 1.62-7.02L2 8.82l7.16-.62z"/></svg><svg class="estrella" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="estrella"><path fill="#a7e8c4" d="M12 1.6l2.94 6.6 7.16.62-5.42 4.76 1.62 7.02L12 16.9l-6.3 3.7 1.62-7.02L2 8.82l7.16-.62z"/></svg></span>
+<span class="etiqueta">Jornadas Gastronómicas</span>
+</header>
+<div class="historia-cuerpo">
+<h1 class="historia-titulo">Cuenta atrás</h1>
+<div class="historia-fecha">26 NOV – 1 DIC<br>2026</div>
+<div class="historia-fecha-literal">jue 26 nov – mar 1 dic 2026</div>
+<div class="historia-cifras">29 locales · 38 propuestas · 6 días</div>
+<div class="historia-nota">Coincide con la gala de la Guía Michelin. Estrella LED en la puerta de cada local participante.</div>
+</div>
+<footer class="historia-pie">
+<span class="marca">@huesca.hoy</span>
+<span class="paginacion">01 / 03</span>
+<span class="credito">Fuente: jornadas.hosteleriahuesca.com · Organiza: Asociación Provincial de Hostelería y Turismo de Huesca · Patrocina: DOP Somontano</span>
+</footer>
+</div>
+</div>
+</body>
+</html>
