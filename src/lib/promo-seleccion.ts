@@ -32,6 +32,25 @@ import { urlImagenPromo } from "./promo";
 const MINIMO_PARA_COLAPSAR = 20;
 
 /**
+ * Cuánto puede llevar abierto un plan para seguir siendo «actual».
+ *
+ * **Treinta días, no una temporada.** Una exposición abierta la semana pasada es un plan de
+ * hoy; una que abrió en agosto y sigue en cartel en noviembre es publicidad heredada, no la
+ * agenda del día. El corte evita que el carrusel se llene de planes que nadie estaría
+ * descubriendo ahora.
+ */
+const MAX_ANTIGUEDAD_EN_CARTEL_DIAS = 30;
+
+/** Resta días a una fecha `YYYY-MM-DD` sin pasar por zona horaria. */
+function diasAntes(ymd: string, dias: number): string {
+  const d = new Date(`${ymd}T12:00:00`);
+  d.setDate(d.getDate() - dias);
+  const mes = String(d.getMonth() + 1).padStart(2, "0");
+  const dia = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mes}-${dia}`;
+}
+
+/**
  * La clave con la que se decide si dos títulos son «el mismo evento».
  *
  * Sin tildes, sin mayúsculas, sin puntuación y con los espacios colapsados, porque la
@@ -120,9 +139,16 @@ export function seleccionarParaPromo(
   const empiezaEnLaVentana = (evento: EventItem): boolean =>
     evento.startDate >= desde && evento.startDate <= hasta;
 
-  /** Empezó antes y sigue en cartel: una exposición abierta es un plan de hoy. */
+  /**
+   * Empezó antes, pero no hace tanto, y sigue en cartel: una exposición abierta la semana
+   * pasada es un plan de hoy. La de agosto, no.
+   */
+  const primerDiaValido = diasAntes(desde, MAX_ANTIGUEDAD_EN_CARTEL_DIAS);
   const sigueEnCartel = (evento: EventItem): boolean =>
-    evento.startDate < desde && evento.endDate !== null && evento.endDate >= desde;
+    evento.startDate >= primerDiaValido &&
+    evento.startDate < desde &&
+    evento.endDate !== null &&
+    evento.endDate >= desde;
 
   const enVentana = eventos
     .filter((evento) => {

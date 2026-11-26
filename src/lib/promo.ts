@@ -551,6 +551,48 @@ export function ventanaCortaPromo(desde: string, hasta: string): string {
 }
 
 /**
+ * La línea de fecha de una diapositiva de evento.
+ *
+ * **Un plan que empieza hoy no puede parecerse a uno que abrió en agosto.** Los dos pueden
+ * estar en cartel el mismo día, pero solo el primero es la agenda de hoy; al segundo se le
+ * dice desde cuándo está activo y hasta cuándo llega. Sin esa etiqueta, el carrusel cuenta
+ * planes heredados como si fueran novedades.
+ */
+export function etiquetaTemporalPromo(
+  evento: { startDate: string; endDate: string | null },
+  { desde, hasta }: { desde: string; hasta: string }
+): string {
+  if (evento.startDate >= desde && evento.startDate <= hasta) {
+    return desde === hasta
+      ? `HOY · ${fechaCortaPromo(evento.startDate)}`
+      : `ESTE FINDE · ${ventanaCortaPromo(desde, hasta)}`;
+  }
+
+  if (evento.endDate) {
+    return `EN CARTEL · ${ventanaCortaPromo(evento.startDate, evento.endDate)}`;
+  }
+
+  return fechaCortaPromo(evento.startDate);
+}
+
+/**
+ * Recorta un texto largo por palabra, para que la tarjeta no parta una palabra a mitad.
+ *
+ * **Vive aquí y no en la ruta** porque la descripción, el título, el sitio y el precio tienen
+ * el mismo problema y una copia en cada sitio acabaría recortando distinto.
+ */
+export function recortarTextoPromo(texto: string | null | undefined, maximo = 110): string {
+  if (!texto) return "";
+
+  const limpio = texto.replace(/\s+/g, " ").trim();
+  if (!limpio || limpio.length <= maximo) return limpio;
+
+  const corte = limpio.slice(0, maximo);
+  const ultimoEspacio = corte.lastIndexOf(" ");
+  return `${(ultimoEspacio > maximo / 2 ? corte.slice(0, ultimoEspacio) : corte).trimEnd()}…`;
+}
+
+/**
  * La ventana, al principio de la frase.
  *
  * Devuelve «Este miércoles 11 de noviembre» o «Del sábado 14 al 15 de noviembre»: las dos

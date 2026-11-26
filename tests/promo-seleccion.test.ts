@@ -140,7 +140,7 @@ describe("seleccionarParaPromo", () => {
       evento({
         slug: "expo",
         title: "Exposición de otoño",
-        startDate: "2026-08-15",
+        startDate: "2026-11-01",
         endDate: "2026-12-31",
       }),
       evento({ slug: "hoy", title: "Concierto de hoy", startDate: "2026-11-13", startTime: "20:00" }),
@@ -151,6 +151,36 @@ describe("seleccionarParaPromo", () => {
       limite: 10,
     });
     expect(fuera.map((e) => e.slug)).toEqual(["hoy", "expo"]);
+  });
+
+  it("solo considera actuales los planes en cartel empezados como mucho 30 días antes", () => {
+    const lista = [
+      evento({
+        slug: "de-agosto",
+        title: "Ruta Mudéjar",
+        startDate: "2026-08-15",
+        endDate: "2026-12-13",
+      }),
+      evento({
+        slug: "de-hace-31-dias",
+        title: "Exposición de otoño",
+        startDate: "2026-10-23",
+        endDate: "2026-12-31",
+      }),
+      evento({
+        slug: "de-hace-30-dias",
+        title: "Exposición reciente",
+        startDate: "2026-10-24",
+        endDate: "2026-12-31",
+      }),
+      evento({ slug: "hoy", title: "Plan de hoy", startDate: "2026-11-23" }),
+    ];
+    const fuera = seleccionarParaPromo(lista, {
+      desde: "2026-11-23",
+      hasta: "2026-11-23",
+      limite: 10,
+    });
+    expect(fuera.map((e) => e.slug)).toEqual(["hoy", "de-hace-30-dias"]);
   });
 
   it("deja fuera lo que ya terminó y lo que empezó antes sin fecha de fin", () => {
@@ -182,13 +212,13 @@ describe("seleccionarParaPromo", () => {
       evento({
         slug: "larga",
         title: "Exposición larga",
-        startDate: "2026-08-15",
+        startDate: "2026-11-01",
         endDate: "2026-12-31",
       }),
       evento({
         slug: "corta",
         title: "Exposición corta",
-        startDate: "2026-08-15",
+        startDate: "2026-11-01",
         endDate: "2026-11-21",
       }),
     ];

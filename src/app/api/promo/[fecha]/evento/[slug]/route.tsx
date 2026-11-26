@@ -4,13 +4,14 @@ import {
   MAX_DIAPOSITIVAS,
   PALETA_PROMO,
   TAMANO_PROMO,
-  fechaCortaPromo,
+  etiquetaTemporalPromo,
   imagenPromoEmbebida,
+  recortarTextoPromo,
   shortTimePromo,
   ventanaDelDia,
 } from "@/lib/promo";
 import { paraInstagramJpeg } from "@/lib/promo-image";
-import { CabeceraPromo, MarcaPromo } from "@/lib/promo-marca";
+import { CabeceraPromo } from "@/lib/promo-marca";
 import { seleccionarParaPromo } from "@/lib/promo-seleccion";
 
 export const runtime = "nodejs";
@@ -63,11 +64,27 @@ export async function GET(request: Request, { params }: Ctx) {
       ? ""
       : categorias.find((c) => c.id === evento.categoryId)?.name ?? "";
 
+  // La misma ventana que usa el selector: sin ella, un plan que empieza mañana se pintaría
+  // como «HOY» solo porque la URL se pidió hoy.
+  let desde = fecha;
+  let hasta = fecha;
+  try {
+    const ventana = ventanaDelDia(fecha);
+    if (ventana) {
+      desde = ventana.desde;
+      hasta = ventana.hasta;
+    }
+  } catch {
+    // Una fecha mal formada en el enlace no puede tumbar la imagen del evento.
+  }
+
   const hora = shortTimePromo(evento.startTime);
-  const cuando = hora ? `${fechaCortaPromo(evento.startDate)} · ${hora}` : fechaCortaPromo(evento.startDate);
-  const titulo = recortar(evento.title, 96);
-  const sitio = recortar(evento.location ?? "", 64);
-  const precio = recortar(evento.price ?? "", 40);
+  const etiqueta = etiquetaTemporalPromo(evento, { desde, hasta });
+  const cuando = hora ? `${etiqueta} · ${hora}` : etiqueta;
+  const titulo = recortarTextoPromo(evento.title, 96);
+  const sitio = recortarTextoPromo(evento.location, 64);
+  const descripcion = recortarTextoPromo(evento.description, 110);
+  const precio = recortarTextoPromo(evento.price, 40);
 
   const imagenPromo = new ImageResponse(
     (
@@ -131,7 +148,19 @@ export async function GET(request: Request, { params }: Ctx) {
               style={{ objectFit: "contain", borderRadius: 20 }}
             />
           ) : (
-            <MarcaPromo tamano={240} />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 30,
+                fontWeight: 700,
+                letterSpacing: 2,
+                color: PALETA_PROMO.tintaSuave,
+              }}
+            >
+              IMAGEN NO DISPONIBLE
+            </div>
           )}
         </div>
 
@@ -171,6 +200,20 @@ export async function GET(request: Request, { params }: Ctx) {
         >
           {sitio}
         </div>
+
+        {descripcion ? (
+          <div
+            style={{
+              display: "flex",
+              fontSize: 26,
+              lineHeight: 1.35,
+              color: PALETA_PROMO.tintaSuave,
+              marginTop: 10,
+            }}
+          >
+            {descripcion}
+          </div>
+        ) : null}
 
         {precio ? (
           <div
@@ -257,14 +300,4 @@ async function puestoEnElCarrusel(slug: string, fecha: string): Promise<string |
   const indice = lista.findIndex((e) => e.slug === slug);
 
   return indice >= 0 ? `Nº ${indice + 1}` : null;
-}
-
-/** Corta por el último espacio antes del límite, sin partir palabras. */
-function recortar(texto: string, maximo: number): string {
-  const limpio = texto.replace(/\s+/g, " ").trim();
-  if (limpio.length <= maximo) return limpio;
-
-  const corte = limpio.slice(0, maximo);
-  const ultimoEspacio = corte.lastIndexOf(" ");
-  return `${(ultimoEspacio > maximo / 2 ? corte.slice(0, ultimoEspacio) : corte).trimEnd()}…`;
 }

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   ORIGEN_PROMO,
+  etiquetaTemporalPromo,
   fechaCortaPromo,
   modoDelDia,
+  recortarTextoPromo,
   normalizarTituloPromo,
   paqueteDePromo,
   shortTimePromo,
@@ -188,5 +190,52 @@ describe("modoDelDia", () => {
   it("a partir de tres planes se publica el carrusel", () => {
     expect(modoDelDia(3)).toBe("carrusel");
     expect(modoDelDia(10)).toBe("carrusel");
+  });
+});
+
+describe("etiquetaTemporalPromo", () => {
+  it("un plan que empieza hoy se presenta como HOY", () => {
+    expect(
+      etiquetaTemporalPromo(
+        { startDate: "2026-11-23", endDate: null },
+        { desde: "2026-11-23", hasta: "2026-11-23" }
+      )
+    ).toBe("HOY · LUN 23 NOV");
+  });
+
+  it("en fin de semana dice ESTE FINDE y la ventana", () => {
+    expect(
+      etiquetaTemporalPromo(
+        { startDate: "2026-11-14", endDate: null },
+        { desde: "2026-11-14", hasta: "2026-11-15" }
+      )
+    ).toBe("ESTE FINDE · 14 — 15 NOV");
+  });
+
+  it("un plan en cartel muestra desde y hasta", () => {
+    expect(
+      etiquetaTemporalPromo(
+        { startDate: "2026-08-15", endDate: "2026-12-13" },
+        { desde: "2026-11-23", hasta: "2026-11-23" }
+      )
+    ).toBe("EN CARTEL · 15 AGO — 13 DIC");
+  });
+});
+
+describe("recortarTextoPromo", () => {
+  it("una descripción sin texto no ocupa línea", () => {
+    expect(recortarTextoPromo(null)).toBe("");
+    expect(recortarTextoPromo("   ")).toBe("");
+  });
+
+  it("corta la descripción por palabra y no por la mitad", () => {
+    expect(
+      recortarTextoPromo(
+        "Una exposición que recorre la obra de Goya desde sus primeros dibujos hasta los cuadros negros, con más de cien piezas originales y documentos inéditos.",
+        110
+      )
+    ).toBe(
+      "Una exposición que recorre la obra de Goya desde sus primeros dibujos hasta los cuadros negros, con más de…"
+    );
   });
 });
