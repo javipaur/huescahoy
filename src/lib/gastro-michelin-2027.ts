@@ -229,19 +229,38 @@ export function paqueteInstagram() {
   // «anunciado» no implica confirmado por el local: el carrusel solo lo menciona.
   const anunciados = LLOCALES_2027.filter((local) => local.estado !== "a-confirmar");
   const pendientes = LLOCALES_2027.filter((local) => local.estado === "a-confirmar");
-  const totalGrupos = Math.ceil(anunciados.length / 4);
+
+  // Dos viñetas antes del directorio explican el contexto y el uso de la guía.
+  const contexto: SlideCarrusel[] = [
+    {
+      numero: 2,
+      titulo: "Qué hay",
+      texto:
+        "Antes de la gala, tapas y menús especiales\n29 locales adheridos · medio centenar de propuestas\nLo cuenta la Asociación de Hostelería",
+      pie: "Dato de Cadena SER · 20/11/2026",
+    },
+    {
+      numero: 3,
+      titulo: "Cómo usar esta guía",
+      texto: "1 · Elige un local de la lista\n2 · Escríbele para reservar\n3 · Guarda la guía para el día",
+      pie: "Platos, precios y horarios: cada local",
+    },
+  ];
+
+  const porPagina = 5;
+  const totalGrupos = Math.ceil(anunciados.length / porPagina);
   const grupos: SlideCarrusel[] = [];
   for (let i = 0; i < totalGrupos; i++) {
-    const parte = anunciados.slice(i * 4, i * 4 + 4);
+    const parte = anunciados.slice(i * porPagina, i * porPagina + porPagina);
     grupos.push({
-      numero: i + 2,
-      titulo: i === 0 ? "En el carrusel" : `Más mesas (${i + 1})`,
+      numero: contexto.length + 2 + i,
+      titulo: `Mesas (${i + 1})`,
       texto: parte.map((local) => local.nombre).join("\n"),
-      pie: "Plato, precio y horario en cada perfil",
+      pie: "Anunciados en el carrusel original",
     });
   }
 
-  const cierre = 2 + totalGrupos;
+  const cierre = contexto.length + 2 + totalGrupos;
   return {
     carrusel: [
       {
@@ -250,6 +269,7 @@ export function paqueteInstagram() {
         texto: "26 nov · 1 dic\nJornadas gastronómicas",
         pie: "Guía para guardar",
       },
+      ...contexto,
       ...grupos,
       {
         numero: cierre,

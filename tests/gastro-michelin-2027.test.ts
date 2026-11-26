@@ -57,10 +57,12 @@ describe("guionReelGastro", () => {
 describe("paqueteInstagram", () => {
   it("incluye carrusel guardable, historias y un copy propio", () => {
     const paquete = paqueteInstagram();
-    expect(paquete.carrusel).toHaveLength(8);
+    expect(paquete.carrusel).toHaveLength(9);
     expect(paquete.carrusel.every((slide) => slide.texto.trim().length > 0)).toBe(true);
-    expect(paquete.carrusel.map((slide) => slide.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(paquete.carrusel.find((slide) => slide.numero === 7)?.titulo).toBe("A confirmar");
+    expect(paquete.carrusel.map((slide) => slide.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(paquete.carrusel.find((slide) => slide.numero === 2)?.titulo).toBe("Qué hay");
+    expect(paquete.carrusel.find((slide) => slide.numero === 3)?.titulo).toBe("Cómo usar esta guía");
+    expect(paquete.carrusel.find((slide) => slide.numero === 8)?.titulo).toBe("A confirmar");
     expect(paquete.historias).toHaveLength(3);
     expect(paquete.hashtags).toHaveLength(5);
     expect(paquete.copy).not.toContain("¡Huesca se llena de planazos gastronómicos!");

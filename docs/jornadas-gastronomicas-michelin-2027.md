@@ -25,20 +25,21 @@ La ilustración es vectorial hecha con código, no IA. El crédito lo dice así 
 
 **Límites que hay que mantener en cualquier publicación:** platos, precios, horarios y reservas los publica cada local; `@alluebeatriz`, `@revolution.track`, `@lusuella` y `@merida.huesca` están marcados como «a confirmar»; `@lacorralaza` y `@lacorralaza.huesca` son el mismo sitio; `@rugaca_bar` aparecía dos veces.
 
-## Carrusel (8 viñetas, 1080 × 1350)
+## Carrusel (9 viñetas, 1080 × 1350)
 
 Texto para superponer, nunca incrustado en el dibujo:
 
 1. **Huesca se viste de estrella** — «26 nov · 1 dic / Jornadas gastronómicas» — pie: «Guía para guardar».
-2. **Los que ya han dicho «sí»** — primer bloque de locales — pie: «Plato, precio y horario en cada perfil».
-3. **Más mesas (2)** — segundo bloque.
-4. **Más mesas (3)** — tercer bloque.
-5. **Más mesas (4)** — cuarto bloque.
-6. **Más mesas (5)** — quinto bloque.
-7. **Más mesas (6)** — sexto bloque.
-8. **Elige mesa** — «Gala MICHELIN 2027 · 1 diciembre / Auditorio Carlos Saura» — pie: «Guarda, comparte y etiqueta a tu plan».
+2. **Qué hay** — «Antes de la gala, tapas y menús especiales / 29 locales adheridos · medio centenar de propuestas / Lo cuenta la Asociación de Hostelería» — pie: «Dato de Cadena SER · 20/11/2026».
+3. **Cómo usar esta guía** — «1 · Elige un local de la lista / 2 · Escríbele para reservar / 3 · Guarda la guía para el día» — pie: «Platos, precios y horarios: cada local».
+4. **Mesas (1)** — primer bloque de cinco locales.
+5. **Mesas (2)** — segundo bloque.
+6. **Mesas (3)** — tercer bloque.
+7. **Mesas (4)** — cuarto bloque.
+8. **A confirmar** — cuatro perfiles dudosos — pie: «Comprueba con cada local antes de ir».
+9. **Elige mesa** — «Gala MICHELIN 2027 · 1 diciembre / Auditorio Carlos Saura» — pie: «Guarda, comparte y etiqueta a tu plan».
 
-El orden exacto de los nombres sale de `GET /api/gastro-michelin-2027` → `carrusel`.
+El orden exacto de los nombres sale de `GET /api/gastro-michelin-2027` → `carrusel`. El diseño usa collage editorial con halftone, papel roto, cinta, globos y paneles de cómic; la paleta toma el burdeos de la referencia que aportó el usuario y lo combina con crema, mostaza, menta y tinta.
 
 ## Historias
 
